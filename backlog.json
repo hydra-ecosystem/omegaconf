@@ -1,6 +1,6 @@
 {
   "generated_on": "2026-11-28",
-  "generated_at": "2026-11-28T18:20:18Z",
+  "generated_at": "2026-11-28T21:35:18Z",
   "repo": "hydra-ecosystem/omegaconf",
   "summary": {
     "open_total": 41,
@@ -46,7 +46,7 @@
       {
         "status": "in progress",
         "emoji": "🔄",
-        "count": 0
+        "count": 1
       },
       {
         "status": "community PR",
@@ -61,7 +61,7 @@
       {
         "status": "not started",
         "emoji": "⬜",
-        "count": 41
+        "count": 40
       },
       {
         "status": "done",
@@ -71,6 +71,24 @@
     ]
   },
   "issues": [
+    {
+      "number": 1414,
+      "title": "Optimization pass: access and merge performance",
+      "category": "Enhancement",
+      "category_emoji": "✨",
+      "status": "in progress",
+      "status_emoji": "🔄",
+      "prs": [
+        {
+          "number": 1415,
+          "url": "https://github.com/hydra-ecosystem/omegaconf/pull/1415"
+        }
+      ],
+      "created": "2026-10-09",
+      "updated": "2026-11-28",
+      "labels": [],
+      "url": "https://github.com/hydra-ecosystem/omegaconf/issues/1414"
+    },
     {
       "number": 91,
       "title": "Consider supporting basic operators in interpolations of numbers",
@@ -456,19 +474,6 @@
       "updated": "2026-10-08",
       "labels": [],
       "url": "https://github.com/hydra-ecosystem/omegaconf/issues/1405"
-    },
-    {
-      "number": 1414,
-      "title": "Optimization pass: access and merge performance",
-      "category": "Enhancement",
-      "category_emoji": "✨",
-      "status": "not started",
-      "status_emoji": "⬜",
-      "prs": [],
-      "created": "2026-10-09",
-      "updated": "2026-10-10",
-      "labels": [],
-      "url": "https://github.com/hydra-ecosystem/omegaconf/issues/1414"
     },
     {
       "number": 1419,
@@ -1067,6 +1072,19 @@
       "url": "https://github.com/hydra-ecosystem/omegaconf/issues/1456"
     },
     {
+      "number": 1459,
+      "title": "Support literal strings in structured validation and to_object()",
+      "category": "Enhancement",
+      "category_emoji": "✨",
+      "status": "done",
+      "status_emoji": "✅",
+      "prs": [],
+      "created": "2026-11-26",
+      "updated": "2026-11-26",
+      "labels": [],
+      "url": "https://github.com/hydra-ecosystem/omegaconf/issues/1459"
+    },
+    {
       "number": 1460,
       "title": "Typed tuple construction does not enforce nested element types",
       "category": "Enhancement",
@@ -1083,22 +1101,29 @@
       "updated": "2026-11-27",
       "labels": [],
       "url": "https://github.com/hydra-ecosystem/omegaconf/issues/1460"
-    },
-    {
-      "number": 1459,
-      "title": "Support literal strings in structured validation and to_object()",
-      "category": "Enhancement",
-      "category_emoji": "✨",
-      "status": "done",
-      "status_emoji": "✅",
-      "prs": [],
-      "created": "2026-11-26",
-      "updated": "2026-11-26",
-      "labels": [],
-      "url": "https://github.com/hydra-ecosystem/omegaconf/issues/1459"
     }
   ],
   "updates": [
+    {
+      "ts": "2026-11-28T21:35:18Z",
+      "kind": "pr",
+      "issue": 1414,
+      "issue_url": "https://github.com/hydra-ecosystem/omegaconf/issues/1414",
+      "title": "Optimization pass: access and merge performance",
+      "detail": "linked #1415"
+    },
+    {
+      "ts": "2026-11-28T21:35:18Z",
+      "kind": "status",
+      "issue": 1414,
+      "issue_url": "https://github.com/hydra-ecosystem/omegaconf/issues/1414",
+      "title": "Optimization pass: access and merge performance",
+      "detail": "not started → in progress",
+      "pr": {
+        "number": 1415,
+        "url": "https://github.com/hydra-ecosystem/omegaconf/pull/1415"
+      }
+    },
     {
       "ts": "2026-11-28T18:20:18Z",
       "kind": "closed",
@@ -2778,26 +2803,6 @@
       "issue": 1271,
       "issue_url": "https://github.com/omry/omegaconf/issues/1271",
       "title": "Support Union[Literal[...], other_type] annotations in structured configs"
-    },
-    {
-      "ts": "2026-07-23T20:13:48Z",
-      "kind": "pr",
-      "issue": 1271,
-      "issue_url": "https://github.com/omry/omegaconf/issues/1271",
-      "title": "Support Union[Literal[...], other_type] annotations in structured configs",
-      "detail": "linked #1353"
-    },
-    {
-      "ts": "2026-07-23T20:13:48Z",
-      "kind": "status",
-      "issue": 1271,
-      "issue_url": "https://github.com/omry/omegaconf/issues/1271",
-      "title": "Support Union[Literal[...], other_type] annotations in structured configs",
-      "detail": "not started → in progress",
-      "pr": {
-        "number": 1353,
-        "url": "https://github.com/omry/omegaconf/pull/1353"
-      }
     }
   ]
 }

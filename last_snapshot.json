@@ -23,7 +23,7 @@
     "1460": "2026-11-27",
     "459": "2026-09-25"
   },
-  "generated_at": "2026-11-28T18:20:18Z",
+  "generated_at": "2026-11-28T21:35:18Z",
   "issues": {
     "1024": {
       "category": "Enhancement",
@@ -275,11 +275,13 @@
       "category": "Enhancement",
       "created_at": "2026-10-09T19:09:29Z",
       "labels": [],
-      "pr_numbers": [],
+      "pr_numbers": [
+        "1415"
+      ],
       "state": "OPEN",
-      "status": "not started",
+      "status": "in progress",
       "title": "Optimization pass: access and merge performance",
-      "updated_at": "2026-10-10T11:40:14Z"
+      "updated_at": "2026-11-28T21:32:06Z"
     },
     "1419": {
       "category": "Enhancement",
