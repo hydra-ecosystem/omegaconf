@@ -62,7 +62,7 @@ if TYPE_CHECKING:
     import attr
     from attr import Attribute as AttrAttribute
 
-    from .basecontainer import BaseContainer
+    from . import basecontainer
 
 
 NoneType: type[None] = type(None)
@@ -534,7 +534,7 @@ def get_attr_class_fields(obj: Any) -> list["AttrAttribute[Any]"]:
 def get_attr_data(
     obj: Any,
     allow_objects: bool | None = None,
-    parent: "BaseContainer | None" = None,
+    parent: "basecontainer.BaseContainer | None" = None,
 ) -> dict[str, Any]:
     from omegaconf.base import Node
     from omegaconf.omegaconf import OmegaConf, _maybe_wrap
@@ -614,7 +614,7 @@ def get_dataclass_fields(obj: Any) -> list["dataclasses.Field[Any]"]:
 def get_dataclass_data(
     obj: Any,
     allow_objects: bool | None = None,
-    parent: "BaseContainer | None" = None,
+    parent: "basecontainer.BaseContainer | None" = None,
 ) -> dict[str, Any]:
     from omegaconf.base import Node
     from omegaconf.omegaconf import MISSING, OmegaConf, _maybe_wrap
@@ -751,7 +751,7 @@ def get_structured_config_init_field_aliases(obj: Any) -> dict[str, str]:
 def get_structured_config_data(
     obj: Any,
     allow_objects: bool | None = None,
-    parent: "BaseContainer | None" = None,
+    parent: "basecontainer.BaseContainer | None" = None,
 ) -> dict[str, Any]:
     # Raw structured caller values are rejected by from_input. Values built
     # here belong to the schema, including defaults created during merge.
@@ -914,10 +914,19 @@ def get_value_kind(
         this parsing step is skipped: this is more efficient, but will not detect errors.
     """
 
-    if _is_missing_value(value):
+    from omegaconf import Node
+
+    if isinstance(value, Node):
+        value = value._value()
+
+    if _is_missing_literal(value):
         return ValueKind.MANDATORY_MISSING
 
-    if _is_interpolation(value, strict_interpolation_validation):
+    if (
+        isinstance(value, str)
+        and not isinstance(value, Enum)
+        and _is_interpolation_string(value, strict_interpolation_validation)
+    ):
         return ValueKind.INTERPOLATION
 
     return ValueKind.VALUE
