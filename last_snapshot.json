@@ -18,10 +18,11 @@
     "1440": "2026-10-29",
     "1442": "2026-10-28",
     "1443": "2026-10-28",
+    "1456": "2026-11-28",
     "1460": "2026-11-27",
     "459": "2026-09-25"
   },
-  "generated_at": "2026-11-28T16:04:47Z",
+  "generated_at": "2026-11-28T16:50:18Z",
   "issues": {
     "1024": {
       "category": "Enhancement",
@@ -326,18 +327,6 @@
       "title": "Preserve owning-field semantics when merging updates",
       "updated_at": "2026-10-29T08:17:11Z"
     },
-    "1456": {
-      "category": "Bug",
-      "created_at": "2026-11-20T22:36:01Z",
-      "labels": [],
-      "pr_numbers": [
-        "1458"
-      ],
-      "state": "OPEN",
-      "status": "community PR",
-      "title": "ListConfig.index() raises AssertionError for negative or out-of-range start/end",
-      "updated_at": "2026-11-26T09:00:34Z"
-    },
     "1459": {
       "category": "Enhancement",
       "created_at": "2026-11-26T04:05:37Z",
@@ -381,6 +370,122 @@
       "status": "not started",
       "title": "Migrate ANTLR parsing to Lark (future major release)",
       "updated_at": "2026-11-28T14:50:38Z"
+    },
+    "1467": {
+      "category": "Bug",
+      "created_at": "2026-11-28T16:42:37Z",
+      "labels": [
+        "bug",
+        "low priority"
+      ],
+      "pr_numbers": [],
+      "state": "OPEN",
+      "status": "not started",
+      "title": "Container equality and sequence search miss Python's identity semantics for NaN",
+      "updated_at": "2026-11-28T16:42:37Z"
+    },
+    "1468": {
+      "category": "Bug",
+      "created_at": "2026-11-28T16:42:55Z",
+      "labels": [
+        "bug",
+        "dictconfig"
+      ],
+      "pr_numbers": [],
+      "state": "OPEN",
+      "status": "not started",
+      "title": "DictConfig.popitem removes the first entry instead of dict's last-in-first-out order",
+      "updated_at": "2026-11-28T16:42:55Z"
+    },
+    "1469": {
+      "category": "Bug",
+      "created_at": "2026-11-28T16:43:30Z",
+      "labels": [
+        "bug",
+        "listconfig"
+      ],
+      "pr_numbers": [],
+      "state": "OPEN",
+      "status": "not started",
+      "title": "ListConfig extend and slice assignment reject valid general iterables",
+      "updated_at": "2026-11-28T16:43:30Z"
+    },
+    "1470": {
+      "category": "Enhancement",
+      "created_at": "2026-11-28T16:43:46Z",
+      "labels": [
+        "enhancement"
+      ],
+      "pr_numbers": [],
+      "state": "OPEN",
+      "status": "not started",
+      "title": "Track remaining native container features: list repetition, sequence ordering, reverse mapping iteration",
+      "updated_at": "2026-11-28T16:43:46Z"
+    },
+    "1471": {
+      "category": "Bug",
+      "created_at": "2026-11-28T16:44:04Z",
+      "labels": [
+        "bug",
+        "listconfig"
+      ],
+      "pr_numbers": [],
+      "state": "OPEN",
+      "status": "not started",
+      "title": "ListConfig self-extension keeps consuming appended elements",
+      "updated_at": "2026-11-28T16:44:04Z"
+    },
+    "1472": {
+      "category": "Bug",
+      "created_at": "2026-11-28T16:44:20Z",
+      "labels": [
+        "bug",
+        "dictconfig"
+      ],
+      "pr_numbers": [],
+      "state": "OPEN",
+      "status": "not started",
+      "title": "DictConfig.setdefault returns a detached default instead of the stored value",
+      "updated_at": "2026-11-28T16:44:20Z"
+    },
+    "1473": {
+      "category": "Bug",
+      "created_at": "2026-11-28T16:44:38Z",
+      "labels": [
+        "bug",
+        "listconfig"
+      ],
+      "pr_numbers": [],
+      "state": "OPEN",
+      "status": "not started",
+      "title": "ListConfig.sort exposes internal values and leaves child paths stale",
+      "updated_at": "2026-11-28T16:44:38Z"
+    },
+    "1474": {
+      "category": "Bug",
+      "created_at": "2026-11-28T16:44:56Z",
+      "labels": [
+        "bug",
+        "dictconfig"
+      ],
+      "pr_numbers": [],
+      "state": "OPEN",
+      "status": "not started",
+      "title": "DictConfig.clear resolves values and can fail after partially deleting entries",
+      "updated_at": "2026-11-28T16:44:56Z"
+    },
+    "1475": {
+      "category": "Bug",
+      "created_at": "2026-11-28T16:45:14Z",
+      "labels": [
+        "bug",
+        "listconfig"
+      ],
+      "pr_numbers": [],
+      "state": "OPEN",
+      "status": "not started",
+      "title": "Sequence access inconsistently accepts integer-like indices implementing __index__",
+      "updated_at": "2026-11-28T16:45:14Z"
     },
     "537": {
       "category": "Refactor",
@@ -672,6 +777,18 @@
       "status": "done",
       "title": "Allow direct UnionNode merges to reuse branch-selection rules",
       "updated_at": "2026-10-27T21:22:17Z"
+    },
+    "1456": {
+      "category": "Bug",
+      "created_at": "2026-11-20T22:36:01Z",
+      "labels": [],
+      "pr_numbers": [
+        "1458"
+      ],
+      "state": "CLOSED",
+      "status": "done",
+      "title": "ListConfig.index() raises AssertionError for negative or out-of-range start/end",
+      "updated_at": "2026-11-26T09:00:34Z"
     },
     "1460": {
       "category": "Enhancement",
