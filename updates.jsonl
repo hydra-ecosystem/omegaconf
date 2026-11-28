@@ -333,3 +333,4 @@
 {"ts": "2026-11-28T16:50:18Z", "kind": "new", "issue": 1474, "issue_url": "https://github.com/hydra-ecosystem/omegaconf/issues/1474", "title": "DictConfig.clear resolves values and can fail after partially deleting entries"}
 {"ts": "2026-11-28T16:50:18Z", "kind": "new", "issue": 1475, "issue_url": "https://github.com/hydra-ecosystem/omegaconf/issues/1475", "title": "Sequence access inconsistently accepts integer-like indices implementing __index__"}
 {"ts": "2026-11-28T16:50:18Z", "kind": "closed", "issue": 1456, "issue_url": "https://github.com/hydra-ecosystem/omegaconf/issues/1456", "title": "ListConfig.index() raises AssertionError for negative or out-of-range start/end"}
+{"ts": "2026-11-28T18:20:18Z", "kind": "closed", "issue": 1459, "issue_url": "https://github.com/hydra-ecosystem/omegaconf/issues/1459", "title": "Support literal strings in structured validation and to_object()"}

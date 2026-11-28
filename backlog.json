@@ -1,21 +1,21 @@
 {
   "generated_on": "2026-11-28",
-  "generated_at": "2026-11-28T16:50:18Z",
+  "generated_at": "2026-11-28T18:20:18Z",
   "repo": "hydra-ecosystem/omegaconf",
   "summary": {
-    "open_total": 42,
+    "open_total": 41,
     "by_category": [
       {
         "category": "Bug",
         "emoji": "🐛",
         "count": 8,
-        "percentage": 19.0
+        "percentage": 19.5
       },
       {
         "category": "Enhancement",
         "emoji": "✨",
-        "count": 30,
-        "percentage": 71.4
+        "count": 29,
+        "percentage": 70.7
       },
       {
         "category": "Documentation",
@@ -33,7 +33,7 @@
         "category": "Refactor",
         "emoji": "🔧",
         "count": 2,
-        "percentage": 4.8
+        "percentage": 4.9
       },
       {
         "category": "Build",
@@ -61,12 +61,12 @@
       {
         "status": "not started",
         "emoji": "⬜",
-        "count": 42
+        "count": 41
       },
       {
         "status": "done",
         "emoji": "✅",
-        "count": 21
+        "count": 22
       }
     ]
   },
@@ -512,19 +512,6 @@
       "updated": "2026-10-29",
       "labels": [],
       "url": "https://github.com/hydra-ecosystem/omegaconf/issues/1447"
-    },
-    {
-      "number": 1459,
-      "title": "Support literal strings in structured validation and to_object()",
-      "category": "Enhancement",
-      "category_emoji": "✨",
-      "status": "not started",
-      "status_emoji": "⬜",
-      "prs": [],
-      "created": "2026-11-26",
-      "updated": "2026-11-26",
-      "labels": [],
-      "url": "https://github.com/hydra-ecosystem/omegaconf/issues/1459"
     },
     {
       "number": 1462,
@@ -1062,6 +1049,24 @@
       "url": "https://github.com/hydra-ecosystem/omegaconf/issues/1443"
     },
     {
+      "number": 1456,
+      "title": "ListConfig.index() raises AssertionError for negative or out-of-range start/end",
+      "category": "Bug",
+      "category_emoji": "🐛",
+      "status": "done",
+      "status_emoji": "✅",
+      "prs": [
+        {
+          "number": 1458,
+          "url": "https://github.com/hydra-ecosystem/omegaconf/pull/1458"
+        }
+      ],
+      "created": "2026-11-20",
+      "updated": "2026-11-26",
+      "labels": [],
+      "url": "https://github.com/hydra-ecosystem/omegaconf/issues/1456"
+    },
+    {
       "number": 1460,
       "title": "Typed tuple construction does not enforce nested element types",
       "category": "Enhancement",
@@ -1080,25 +1085,27 @@
       "url": "https://github.com/hydra-ecosystem/omegaconf/issues/1460"
     },
     {
-      "number": 1456,
-      "title": "ListConfig.index() raises AssertionError for negative or out-of-range start/end",
-      "category": "Bug",
-      "category_emoji": "🐛",
+      "number": 1459,
+      "title": "Support literal strings in structured validation and to_object()",
+      "category": "Enhancement",
+      "category_emoji": "✨",
       "status": "done",
       "status_emoji": "✅",
-      "prs": [
-        {
-          "number": 1458,
-          "url": "https://github.com/hydra-ecosystem/omegaconf/pull/1458"
-        }
-      ],
-      "created": "2026-11-20",
+      "prs": [],
+      "created": "2026-11-26",
       "updated": "2026-11-26",
       "labels": [],
-      "url": "https://github.com/hydra-ecosystem/omegaconf/issues/1456"
+      "url": "https://github.com/hydra-ecosystem/omegaconf/issues/1459"
     }
   ],
   "updates": [
+    {
+      "ts": "2026-11-28T18:20:18Z",
+      "kind": "closed",
+      "issue": 1459,
+      "issue_url": "https://github.com/hydra-ecosystem/omegaconf/issues/1459",
+      "title": "Support literal strings in structured validation and to_object()"
+    },
     {
       "ts": "2026-11-28T16:50:18Z",
       "kind": "closed",
@@ -2791,13 +2798,6 @@
         "number": 1353,
         "url": "https://github.com/omry/omegaconf/pull/1353"
       }
-    },
-    {
-      "ts": "2026-07-23T19:17:26Z",
-      "kind": "closed",
-      "issue": 1329,
-      "issue_url": "https://github.com/omry/omegaconf/issues/1329",
-      "title": "OmegaConf.update() discards container-valued interpolation when updating a nested key"
     }
   ]
 }
