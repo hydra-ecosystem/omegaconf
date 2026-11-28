@@ -6,6 +6,7 @@ from enum import Enum
 from typing import Any, Iterator
 
 from . import Container, OmegaConf, TupleConfig, read_write
+from ._control import _Control
 from ._impl import _is_recursive_container
 from ._key_path import _escape_key, _unescape_key
 from ._missing import _EscapedMissing, _has_missing_spelling
@@ -23,7 +24,17 @@ from .basecontainer import BaseContainer
 from .errors import ValidationError
 from .nodes import ValueNode
 
-__all__ = ["escape_key", "unescape_key", "escape_value", "unescape_value", "from_input"]
+__all__ = [
+    "control",
+    "escape_key",
+    "unescape_key",
+    "escape_value",
+    "unescape_value",
+    "from_input",
+]
+
+control: _Control = _Control()
+"""Experimental process-wide runtime controls. See the syntax-cache guide."""
 
 _INTERPOLATION_OPEN = re.compile(r"(?<!\\)(\\*)\$\{")
 

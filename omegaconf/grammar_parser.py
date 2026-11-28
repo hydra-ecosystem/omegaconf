@@ -1,7 +1,10 @@
 import re
+import sys
 import threading
+from collections import OrderedDict
 from typing import Any
 
+from . import _control
 from .errors import GrammarParseError
 
 # Import from visitor in order to check the presence of generated grammar files
@@ -13,10 +16,139 @@ from .grammar_visitor import (  # type: ignore
 from .typing import Antlr4ParserRuleContext
 from .vendor.antlr4 import CommonTokenStream, InputStream  # type: ignore[attr-defined]
 from .vendor.antlr4.error.ErrorListener import ErrorListener
+from .vendor.antlr4.tree.Tree import ParseTreeListener
 
 # Used to cache grammar objects to avoid re-creating them on each call to `parse()`.
 # We use a per-thread cache to make it thread-safe.
 _grammar_cache = threading.local()
+
+
+class _CacheAccounting(ParseTreeListener):
+    """Account for retained allocations as the parser builds a cache entry."""
+
+    def __init__(self, limit: int) -> None:
+        self.limit = limit
+        self.weight: int | None = None
+        self.int_size = 0
+
+    def start(self, stream: Any) -> None:
+        self.int_size = sys.getsizeof(max(len(stream.strdata), 0x10FFFF), 0)
+        sizes = [
+            sys.getsizeof(obj, 0)
+            for obj in (
+                stream,
+                stream.strdata,
+                stream.data,
+                stream.name,
+                (None, None),
+                None,
+            )
+        ]
+        if self.int_size == 0 or 0 in sizes:
+            return
+        # InputStream stores integer code points. Count shared integers once;
+        # use an upper bound for their size and for the stream's scalar fields.
+        self.weight = (
+            256
+            + sum(sizes)
+            + self.int_size * (len({id(codepoint) for codepoint in stream.data}) + 3)
+        )
+        if self.weight > self.limit:
+            self.weight = None
+
+    def visitTerminal(self, node: Any) -> None:
+        if self.weight is None:
+            return
+        token = node.symbol
+        node_size = sys.getsizeof(node, 0)
+        token_size = sys.getsizeof(token, 0)
+        if node_size == 0 or token_size == 0 or token._text is not None:
+            self.weight = None
+            return
+        # Seven token integer fields, plus instance dictionary allowances for
+        # both objects. Parent/context/source links refer to accounted objects.
+        self.weight += node_size + token_size + 128 + 7 * self.int_size
+        if self.weight > self.limit:
+            self.weight = None
+
+    def exitEveryRule(self, ctx: Any) -> None:
+        if self.weight is None:
+            return
+        context_size = sys.getsizeof(ctx, 0)
+        children_size = sys.getsizeof(ctx.children, 0)
+        if context_size == 0 or children_size == 0 or ctx.exception is not None:
+            self.weight = None
+            return
+        # Measure the child list only after it has reached its final size.
+        self.weight += context_size + children_size + 64 + self.int_size
+        if self.weight > self.limit:
+            self.weight = None
+
+
+class _AccountingParser(OmegaConfGrammarParser):
+    # OmegaConf installs only _CacheAccounting, which needs terminal and rule
+    # exit events. Skip unused entry and rule-specific listener notifications.
+    def triggerEnterRuleEvent(self) -> None:
+        pass
+
+    def triggerExitRuleEvent(self) -> None:
+        assert self._parseListeners is not None
+        self._parseListeners[0].exitEveryRule(self._ctx)
+
+
+class _SyntaxCache:
+    def __init__(self, max_bytes: int, generation: int) -> None:
+        self.entries: OrderedDict[
+            tuple[str, str, str], tuple[Antlr4ParserRuleContext, int]
+        ] = OrderedDict()
+        self.weight = 0
+        self.max_bytes = max_bytes
+        self.generation = generation
+
+    def trim(self, max_bytes: int) -> None:
+        while self.weight > max_bytes:
+            _, (_, weight) = self.entries.popitem(last=False)
+            self.weight -= weight
+
+    def parse(
+        self, value: str, parser_rule: str, lexer_mode: str
+    ) -> Antlr4ParserRuleContext:
+        key = (value, parser_rule, lexer_mode)
+        cached = self.entries.get(key)
+        if cached is not None:
+            self.entries.move_to_end(key)
+            return cached[0]
+        accounting = _CacheAccounting(min(self.max_bytes, 256 * 1024))
+        tree = parse(value, parser_rule, lexer_mode, _accounting=accounting)
+        weight = accounting.weight
+        if weight is not None:
+            self.trim(self.max_bytes - weight)
+            # Keep the entry count secondary to the memory budget.
+            if len(self.entries) == 256:
+                _, (_, old_weight) = self.entries.popitem(last=False)
+                self.weight -= old_weight
+            self.entries[key] = (tree, weight)
+            self.weight += weight
+        return tree
+
+
+def _parse_cached(
+    value: str, parser_rule: str = "configValue", lexer_mode: str = "DEFAULT_MODE"
+) -> Antlr4ParserRuleContext:
+    # One immutable snapshot; an in-progress operation may finish under the old
+    # policy. Each thread owns its parser, LRU and accounting, including updates.
+    max_bytes, generation = _control._syntax_cache_policy
+    cache = getattr(_grammar_cache, "parse_trees", None)
+    if cache is not None and cache.generation != generation:
+        cache.max_bytes = max_bytes
+        cache.generation = generation
+        cache.trim(max_bytes)
+    if max_bytes == 0 or type(value) is not str:
+        return parse(value, parser_rule, lexer_mode)
+    if cache is None:
+        cache = _grammar_cache.parse_trees = _SyntaxCache(max_bytes, generation)
+    return cache.parse(value, parser_rule, lexer_mode)
+
 
 # Build regex pattern to efficiently identify typical interpolations.
 # See test `test_match_simple_interpolation_pattern` for examples.
@@ -98,7 +230,11 @@ class OmegaConfErrorListener(ErrorListener):
 
 
 def parse(
-    value: str, parser_rule: str = "configValue", lexer_mode: str = "DEFAULT_MODE"
+    value: str,
+    parser_rule: str = "configValue",
+    lexer_mode: str = "DEFAULT_MODE",
+    *,
+    _accounting: _CacheAccounting | None = None,
 ) -> Antlr4ParserRuleContext:
     """
     Parse interpolated string `value` (and return the parse tree).
@@ -114,7 +250,7 @@ def parse(
         lexer.addErrorListener(error_listener)
         lexer.mode(l_mode)
         token_stream = CommonTokenStream(lexer)
-        parser = OmegaConfGrammarParser(token_stream)
+        parser = _AccountingParser(token_stream)
         parser.removeErrorListeners()
         parser.addErrorListener(error_listener)
 
@@ -136,6 +272,9 @@ def parse(
         token_stream.setTokenSource(lexer)
         parser.reset()
 
+    if _accounting is not None:
+        _accounting.start(istream)
+        parser.addParseListener(_accounting)
     try:
         return getattr(parser, parser_rule)()  # type: ignore
     except Exception as exc:
@@ -146,3 +285,6 @@ def parse(
             raise GrammarParseError("Empty Stack")
         else:
             raise
+    finally:
+        if _accounting is not None:
+            parser.removeParseListener(_accounting)
