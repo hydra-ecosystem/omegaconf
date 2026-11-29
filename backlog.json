@@ -1,27 +1,27 @@
 {
   "generated_on": "2026-11-29",
-  "generated_at": "2026-11-29T09:15:02Z",
+  "generated_at": "2026-11-29T09:40:55Z",
   "repo": "hydra-ecosystem/omegaconf",
   "summary": {
-    "open_total": 37,
+    "open_total": 35,
     "by_category": [
       {
         "category": "Bug",
         "emoji": "🐛",
-        "count": 5,
-        "percentage": 13.5
+        "count": 3,
+        "percentage": 8.6
       },
       {
         "category": "Enhancement",
         "emoji": "✨",
         "count": 28,
-        "percentage": 75.7
+        "percentage": 80.0
       },
       {
         "category": "Documentation",
         "emoji": "📄",
         "count": 1,
-        "percentage": 2.7
+        "percentage": 2.9
       },
       {
         "category": "Question",
@@ -33,20 +33,20 @@
         "category": "Refactor",
         "emoji": "🔧",
         "count": 2,
-        "percentage": 5.4
+        "percentage": 5.7
       },
       {
         "category": "Build",
         "emoji": "🏗️",
         "count": 1,
-        "percentage": 2.7
+        "percentage": 2.9
       }
     ],
     "by_status": [
       {
         "status": "in progress",
         "emoji": "🔄",
-        "count": 2
+        "count": 0
       },
       {
         "status": "community PR",
@@ -66,53 +66,11 @@
       {
         "status": "done",
         "emoji": "✅",
-        "count": 26
+        "count": 28
       }
     ]
   },
   "issues": [
-    {
-      "number": 1472,
-      "title": "DictConfig.setdefault returns a detached default instead of the stored value",
-      "category": "Bug",
-      "category_emoji": "🐛",
-      "status": "in progress",
-      "status_emoji": "🔄",
-      "prs": [
-        {
-          "number": 1476,
-          "url": "https://github.com/hydra-ecosystem/omegaconf/pull/1476"
-        }
-      ],
-      "created": "2026-11-28",
-      "updated": "2026-11-29",
-      "labels": [
-        "bug",
-        "dictconfig"
-      ],
-      "url": "https://github.com/hydra-ecosystem/omegaconf/issues/1472"
-    },
-    {
-      "number": 1474,
-      "title": "DictConfig.clear resolves values and can fail after partially deleting entries",
-      "category": "Bug",
-      "category_emoji": "🐛",
-      "status": "in progress",
-      "status_emoji": "🔄",
-      "prs": [
-        {
-          "number": 1476,
-          "url": "https://github.com/hydra-ecosystem/omegaconf/pull/1476"
-        }
-      ],
-      "created": "2026-11-28",
-      "updated": "2026-11-29",
-      "labels": [
-        "bug",
-        "dictconfig"
-      ],
-      "url": "https://github.com/hydra-ecosystem/omegaconf/issues/1474"
-    },
     {
       "number": 91,
       "title": "Consider supporting basic operators in interpolations of numbers",
@@ -1126,9 +1084,65 @@
         "listconfig"
       ],
       "url": "https://github.com/hydra-ecosystem/omegaconf/issues/1475"
+    },
+    {
+      "number": 1472,
+      "title": "DictConfig.setdefault returns a detached default instead of the stored value",
+      "category": "Bug",
+      "category_emoji": "🐛",
+      "status": "done",
+      "status_emoji": "✅",
+      "prs": [
+        {
+          "number": 1476,
+          "url": "https://github.com/hydra-ecosystem/omegaconf/pull/1476"
+        }
+      ],
+      "created": "2026-11-28",
+      "updated": "2026-11-29",
+      "labels": [
+        "bug",
+        "dictconfig"
+      ],
+      "url": "https://github.com/hydra-ecosystem/omegaconf/issues/1472"
+    },
+    {
+      "number": 1474,
+      "title": "DictConfig.clear resolves values and can fail after partially deleting entries",
+      "category": "Bug",
+      "category_emoji": "🐛",
+      "status": "done",
+      "status_emoji": "✅",
+      "prs": [
+        {
+          "number": 1476,
+          "url": "https://github.com/hydra-ecosystem/omegaconf/pull/1476"
+        }
+      ],
+      "created": "2026-11-28",
+      "updated": "2026-11-29",
+      "labels": [
+        "bug",
+        "dictconfig"
+      ],
+      "url": "https://github.com/hydra-ecosystem/omegaconf/issues/1474"
     }
   ],
   "updates": [
+    {
+      "ts": "2026-11-29T09:40:55Z",
+      "kind": "closed",
+      "issue": 1474,
+      "issue_url": "https://github.com/hydra-ecosystem/omegaconf/issues/1474",
+      "title": "DictConfig.clear resolves values and can fail after partially deleting entries"
+    },
+    {
+      "ts": "2026-11-29T09:40:55Z",
+      "kind": "closed",
+      "issue": 1472,
+      "issue_url": "https://github.com/hydra-ecosystem/omegaconf/issues/1472",
+      "title": "DictConfig.setdefault returns a detached default instead of the stored value"
+    },
     {
       "ts": "2026-11-29T09:01:26Z",
       "kind": "closed",
@@ -2817,26 +2831,6 @@
       "issue_url": "https://github.com/omry/omegaconf/issues/1330",
       "title": "`OmegaConf.resolve()` drops interpolation error context",
       "detail": "linked #1356"
-    },
-    {
-      "ts": "2026-07-29T09:42:47Z",
-      "kind": "status",
-      "issue": 1330,
-      "issue_url": "https://github.com/omry/omegaconf/issues/1330",
-      "title": "`OmegaConf.resolve()` drops interpolation error context",
-      "detail": "not started → community PR",
-      "pr": {
-        "number": 1356,
-        "url": "https://github.com/omry/omegaconf/pull/1356"
-      }
-    },
-    {
-      "ts": "2026-07-26T09:19:21Z",
-      "kind": "pr",
-      "issue": 1330,
-      "issue_url": "https://github.com/omry/omegaconf/issues/1330",
-      "title": "`OmegaConf.resolve()` drops interpolation error context",
-      "detail": "unlinked #1356"
     }
   ]
 }

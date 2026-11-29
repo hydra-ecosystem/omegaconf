@@ -350,3 +350,5 @@
 {"ts": "2026-11-29T09:01:26Z", "kind": "closed", "issue": 1471, "issue_url": "https://github.com/hydra-ecosystem/omegaconf/issues/1471", "title": "ListConfig self-extension keeps consuming appended elements"}
 {"ts": "2026-11-29T09:01:26Z", "kind": "closed", "issue": 1473, "issue_url": "https://github.com/hydra-ecosystem/omegaconf/issues/1473", "title": "ListConfig.sort exposes internal values and leaves child paths stale"}
 {"ts": "2026-11-29T09:01:26Z", "kind": "closed", "issue": 1475, "issue_url": "https://github.com/hydra-ecosystem/omegaconf/issues/1475", "title": "Sequence access inconsistently accepts integer-like indices implementing __index__"}
+{"ts": "2026-11-29T09:40:55Z", "kind": "closed", "issue": 1472, "issue_url": "https://github.com/hydra-ecosystem/omegaconf/issues/1472", "title": "DictConfig.setdefault returns a detached default instead of the stored value"}
+{"ts": "2026-11-29T09:40:55Z", "kind": "closed", "issue": 1474, "issue_url": "https://github.com/hydra-ecosystem/omegaconf/issues/1474", "title": "DictConfig.clear resolves values and can fail after partially deleting entries"}
