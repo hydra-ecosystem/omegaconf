@@ -24,7 +24,7 @@
     "1460": "2026-11-27",
     "459": "2026-09-25"
   },
-  "generated_at": "2026-11-29T06:10:27Z",
+  "generated_at": "2026-11-29T06:37:12Z",
   "issues": {
     "1024": {
       "category": "Enhancement",
@@ -430,7 +430,7 @@
       "state": "OPEN",
       "status": "in progress",
       "title": "DictConfig.setdefault returns a detached default instead of the stored value",
-      "updated_at": "2026-11-29T06:09:12Z"
+      "updated_at": "2026-11-29T06:11:28Z"
     },
     "1473": {
       "category": "Bug",
@@ -458,7 +458,7 @@
       "state": "OPEN",
       "status": "in progress",
       "title": "DictConfig.clear resolves values and can fail after partially deleting entries",
-      "updated_at": "2026-11-29T06:09:12Z"
+      "updated_at": "2026-11-29T06:11:28Z"
     },
     "1475": {
       "category": "Bug",
