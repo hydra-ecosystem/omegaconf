@@ -1,27 +1,27 @@
 {
   "generated_on": "2026-11-29",
-  "generated_at": "2026-11-29T07:40:11Z",
+  "generated_at": "2026-11-29T09:01:26Z",
   "repo": "hydra-ecosystem/omegaconf",
   "summary": {
-    "open_total": 40,
+    "open_total": 37,
     "by_category": [
       {
         "category": "Bug",
         "emoji": "🐛",
-        "count": 8,
-        "percentage": 20.0
+        "count": 5,
+        "percentage": 13.5
       },
       {
         "category": "Enhancement",
         "emoji": "✨",
         "count": 28,
-        "percentage": 70.0
+        "percentage": 75.7
       },
       {
         "category": "Documentation",
         "emoji": "📄",
         "count": 1,
-        "percentage": 2.5
+        "percentage": 2.7
       },
       {
         "category": "Question",
@@ -33,20 +33,20 @@
         "category": "Refactor",
         "emoji": "🔧",
         "count": 2,
-        "percentage": 5.0
+        "percentage": 5.4
       },
       {
         "category": "Build",
         "emoji": "🏗️",
         "count": 1,
-        "percentage": 2.5
+        "percentage": 2.7
       }
     ],
     "by_status": [
       {
         "status": "in progress",
         "emoji": "🔄",
-        "count": 5
+        "count": 2
       },
       {
         "status": "community PR",
@@ -66,32 +66,11 @@
       {
         "status": "done",
         "emoji": "✅",
-        "count": 23
+        "count": 26
       }
     ]
   },
   "issues": [
-    {
-      "number": 1471,
-      "title": "ListConfig self-extension keeps consuming appended elements",
-      "category": "Bug",
-      "category_emoji": "🐛",
-      "status": "in progress",
-      "status_emoji": "🔄",
-      "prs": [
-        {
-          "number": 1477,
-          "url": "https://github.com/hydra-ecosystem/omegaconf/pull/1477"
-        }
-      ],
-      "created": "2026-11-28",
-      "updated": "2026-11-29",
-      "labels": [
-        "bug",
-        "listconfig"
-      ],
-      "url": "https://github.com/hydra-ecosystem/omegaconf/issues/1471"
-    },
     {
       "number": 1472,
       "title": "DictConfig.setdefault returns a detached default instead of the stored value",
@@ -114,27 +93,6 @@
       "url": "https://github.com/hydra-ecosystem/omegaconf/issues/1472"
     },
     {
-      "number": 1473,
-      "title": "ListConfig.sort exposes internal values and leaves child paths stale",
-      "category": "Bug",
-      "category_emoji": "🐛",
-      "status": "in progress",
-      "status_emoji": "🔄",
-      "prs": [
-        {
-          "number": 1477,
-          "url": "https://github.com/hydra-ecosystem/omegaconf/pull/1477"
-        }
-      ],
-      "created": "2026-11-28",
-      "updated": "2026-11-29",
-      "labels": [
-        "bug",
-        "listconfig"
-      ],
-      "url": "https://github.com/hydra-ecosystem/omegaconf/issues/1473"
-    },
-    {
       "number": 1474,
       "title": "DictConfig.clear resolves values and can fail after partially deleting entries",
       "category": "Bug",
@@ -154,27 +112,6 @@
         "dictconfig"
       ],
       "url": "https://github.com/hydra-ecosystem/omegaconf/issues/1474"
-    },
-    {
-      "number": 1475,
-      "title": "Sequence access inconsistently accepts integer-like indices implementing __index__",
-      "category": "Bug",
-      "category_emoji": "🐛",
-      "status": "in progress",
-      "status_emoji": "🔄",
-      "prs": [
-        {
-          "number": 1477,
-          "url": "https://github.com/hydra-ecosystem/omegaconf/pull/1477"
-        }
-      ],
-      "created": "2026-11-28",
-      "updated": "2026-11-29",
-      "labels": [
-        "bug",
-        "listconfig"
-      ],
-      "url": "https://github.com/hydra-ecosystem/omegaconf/issues/1475"
     },
     {
       "number": 91,
@@ -1126,9 +1063,93 @@
       "updated": "2026-11-27",
       "labels": [],
       "url": "https://github.com/hydra-ecosystem/omegaconf/issues/1460"
+    },
+    {
+      "number": 1471,
+      "title": "ListConfig self-extension keeps consuming appended elements",
+      "category": "Bug",
+      "category_emoji": "🐛",
+      "status": "done",
+      "status_emoji": "✅",
+      "prs": [
+        {
+          "number": 1477,
+          "url": "https://github.com/hydra-ecosystem/omegaconf/pull/1477"
+        }
+      ],
+      "created": "2026-11-28",
+      "updated": "2026-11-29",
+      "labels": [
+        "bug",
+        "listconfig"
+      ],
+      "url": "https://github.com/hydra-ecosystem/omegaconf/issues/1471"
+    },
+    {
+      "number": 1473,
+      "title": "ListConfig.sort exposes internal values and leaves child paths stale",
+      "category": "Bug",
+      "category_emoji": "🐛",
+      "status": "done",
+      "status_emoji": "✅",
+      "prs": [
+        {
+          "number": 1477,
+          "url": "https://github.com/hydra-ecosystem/omegaconf/pull/1477"
+        }
+      ],
+      "created": "2026-11-28",
+      "updated": "2026-11-29",
+      "labels": [
+        "bug",
+        "listconfig"
+      ],
+      "url": "https://github.com/hydra-ecosystem/omegaconf/issues/1473"
+    },
+    {
+      "number": 1475,
+      "title": "Sequence access inconsistently accepts integer-like indices implementing __index__",
+      "category": "Bug",
+      "category_emoji": "🐛",
+      "status": "done",
+      "status_emoji": "✅",
+      "prs": [
+        {
+          "number": 1477,
+          "url": "https://github.com/hydra-ecosystem/omegaconf/pull/1477"
+        }
+      ],
+      "created": "2026-11-28",
+      "updated": "2026-11-29",
+      "labels": [
+        "bug",
+        "listconfig"
+      ],
+      "url": "https://github.com/hydra-ecosystem/omegaconf/issues/1475"
     }
   ],
   "updates": [
+    {
+      "ts": "2026-11-29T09:01:26Z",
+      "kind": "closed",
+      "issue": 1475,
+      "issue_url": "https://github.com/hydra-ecosystem/omegaconf/issues/1475",
+      "title": "Sequence access inconsistently accepts integer-like indices implementing __index__"
+    },
+    {
+      "ts": "2026-11-29T09:01:26Z",
+      "kind": "closed",
+      "issue": 1473,
+      "issue_url": "https://github.com/hydra-ecosystem/omegaconf/issues/1473",
+      "title": "ListConfig.sort exposes internal values and leaves child paths stale"
+    },
+    {
+      "ts": "2026-11-29T09:01:26Z",
+      "kind": "closed",
+      "issue": 1471,
+      "issue_url": "https://github.com/hydra-ecosystem/omegaconf/issues/1471",
+      "title": "ListConfig self-extension keeps consuming appended elements"
+    },
     {
       "ts": "2026-11-29T07:10:25Z",
       "kind": "pr",
@@ -2816,29 +2837,6 @@
       "issue_url": "https://github.com/omry/omegaconf/issues/1330",
       "title": "`OmegaConf.resolve()` drops interpolation error context",
       "detail": "unlinked #1356"
-    },
-    {
-      "ts": "2026-07-26T09:19:21Z",
-      "kind": "status",
-      "issue": 1330,
-      "issue_url": "https://github.com/omry/omegaconf/issues/1330",
-      "title": "`OmegaConf.resolve()` drops interpolation error context",
-      "detail": "community PR → not started"
-    },
-    {
-      "ts": "2026-07-26T05:44:16Z",
-      "kind": "new",
-      "issue": 1357,
-      "issue_url": "https://github.com/omry/omegaconf/issues/1357",
-      "title": "Consider order-independent handling of overlapping scalar union members"
-    },
-    {
-      "ts": "2026-07-25T09:04:46Z",
-      "kind": "pr",
-      "issue": 1330,
-      "issue_url": "https://github.com/omry/omegaconf/issues/1330",
-      "title": "`OmegaConf.resolve()` drops interpolation error context",
-      "detail": "linked #1356"
     }
   ]
 }
