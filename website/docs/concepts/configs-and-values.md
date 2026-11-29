@@ -42,6 +42,18 @@ Use `.get("key", default)` when a mapping key may not exist. To pass a config
 to code expecting plain Python containers, use
 [`OmegaConf.to_container()`](../reference/operations#convert-or-resolve).
 
+`clear()` removes mapping entries without reading their values or evaluating
+interpolations. It still enforces read-only, struct, and schema deletion
+restrictions:
+
+```python
+>>> cfg = OmegaConf.create({"required": "???", "reference": "${absent}"})
+>>> cfg.clear()
+>>> len(cfg)
+0
+
+```
+
 Dictionary keys may be `str`, `int`, `bool`, `float`, `bytes`, or Enum members.
 An integer path element can refer to either the integer key `1` or the string
 key `"1"`; a `DictConfig` cannot contain both because the path would be
