@@ -5,7 +5,7 @@ import tempfile
 from contextlib import nullcontext
 from typing import Any, Dict, List, Optional, Union
 
-from pytest import mark, param, raises
+from pytest import mark, param, raises, warns
 
 from omegaconf import (
     MISSING,
@@ -187,6 +187,9 @@ class TestDelitemKeyTypes:
     ) -> None:
         c: Any = OmegaConf.create(src)
         OmegaConf.set_struct(c, True)
+        with raises(ConfigTypeError):
+            c.clear()
+        assert c == src
         with raises(ConfigTypeError):
             del c[key]
         with open_dict(c):
@@ -780,6 +783,9 @@ def test_dict_config() -> None:
 def test_dict_structured_delitem() -> None:
     c = OmegaConf.structured(User(name="Bond"))
     with raises(ConfigTypeError):
+        c.clear()
+    assert c.name == "Bond"
+    with raises(ConfigTypeError):
         del c["name"]
 
     with open_dict(c):
@@ -1280,6 +1286,45 @@ def test_setdefault() -> None:
     assert cfg["foo"] == 10
 
     assert cfg["foo"] == 10
+
+
+@mark.parametrize("default", [[], {}])
+def test_setdefault_returns_stored_container(default: Any) -> None:
+    cfg = OmegaConf.create({})
+    result = cfg.setdefault("value", default)
+    assert result is cfg["value"]
+    assert cfg.setdefault("value", None) is result
+    if isinstance(default, list):
+        result.append(1)
+    else:
+        result["key"] = 1
+    assert len(cfg["value"]) == 1
+    assert len(default) == 0
+
+
+def test_setdefault_returns_converted_value() -> None:
+    cfg = DictConfig({}, element_type=int)
+    with warns(FutureWarning, match="Implicit conversion from str to int"):
+        result = cfg.setdefault("value", "10")
+    assert result == 10
+    assert isinstance(result, int)
+
+
+def test_clear_does_not_resolve_values(restore_resolvers: Any) -> None:
+    calls = []
+    OmegaConf.register_resolver("clear_probe", lambda: calls.append(True) or 1)
+    cfg = OmegaConf.create(
+        {
+            "ok": 1,
+            "missing": MISSING,
+            "unresolved": "${absent}",
+            "resolver": "${clear_probe:}",
+        }
+    )
+    assert cfg.clear() is None
+    assert cfg == {}
+    assert calls == []
+    cfg.clear()
 
 
 @mark.parametrize(
