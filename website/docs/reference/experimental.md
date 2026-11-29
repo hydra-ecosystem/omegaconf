@@ -6,6 +6,14 @@ description: Escape keys and values, or validate caller input against a structur
 These functions live in `omegaconf.experimental`. Their contracts may change
 without the compatibility guarantees of the stable API.
 
+## Syntax cache controls
+
+`control.set_syntax_cache_max_bytes()` configures the global per-thread memory
+budget for interpolation syntax caching; zero disables caching.
+`control.get_syntax_cache_max_bytes()` returns the configured budget. See the
+[syntax-cache guide](./syntax-cache) for defaults, memory accounting, and when
+changes take effect in existing threads.
+
 ## Escape values recursively
 
 `escape_value(value)` adds one escape layer to string values, including `${…}`
