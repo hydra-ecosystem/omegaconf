@@ -1,7 +1,7 @@
 import copy
 import operator
 from collections.abc import Callable, Iterable, Iterator, MutableSequence
-from typing import TYPE_CHECKING, Any
+from typing import TYPE_CHECKING, Any, SupportsIndex
 
 if TYPE_CHECKING:
     from .base import UnionNode
@@ -85,7 +85,7 @@ class ListConfig(BaseContainer, MutableSequence[Any]):
             format_and_raise(node=None, key=key, value=None, cause=ex, msg=str(ex))
 
     def _validate_get(self, key: Any, value: Any = None) -> None:
-        if not isinstance(key, (int, slice)):
+        if not isinstance(key, (int, slice, SupportsIndex)):
             raise KeyValidationError(
                 "ListConfig indices must be integers or slices, not $KEY_TYPE"
             )
@@ -213,12 +213,14 @@ class ListConfig(BaseContainer, MutableSequence[Any]):
             )
 
     def __getitem__(  # pyrefly: ignore[bad-param-name-override]
-        self, index: int | slice
+        self, index: SupportsIndex | slice
     ) -> Any:
         try:
             if self._is_missing():
                 raise MissingMandatoryValue("ListConfig is missing")
             self._validate_get(index, None)
+            if not isinstance(index, slice):
+                index = operator.index(index)
             if self._is_none():
                 raise TypeError(
                     "ListConfig object representing None is not subscriptable"
@@ -247,7 +249,7 @@ class ListConfig(BaseContainer, MutableSequence[Any]):
 
     @_warn_on_conversion
     def __setitem__(  # pyrefly: ignore[bad-param-name-override]
-        self, index: int | slice, value: Any
+        self, index: SupportsIndex | slice, value: Any
     ) -> None:
         try:
             if isinstance(index, slice):
@@ -289,7 +291,8 @@ class ListConfig(BaseContainer, MutableSequence[Any]):
                 self.clear()
                 self.extend(work_copy)
             else:
-                self._set_at_index(index, value)
+                self._validate_get(index)
+                self._set_at_index(operator.index(index), value)
         except Exception as e:
             self._format_and_raise(key=index, value=value, cause=e)
 
@@ -352,6 +355,8 @@ class ListConfig(BaseContainer, MutableSequence[Any]):
                 "ListConfig.extend() expected a list, tuple, ListConfig, "
                 f"or TupleConfig, got {type(lst).__name__}"
             )
+        if lst is self:
+            lst = list(self)
         for x in lst:
             self.append(x)
 
@@ -418,6 +423,8 @@ class ListConfig(BaseContainer, MutableSequence[Any]):
             assert isinstance(self.__dict__["_content"], list)
             if validate_access:
                 self._validate_get(key)
+            if not isinstance(key, slice):
+                key = operator.index(key)
 
             value = self.__dict__["_content"][key]
             if value is not None:
@@ -440,13 +447,14 @@ class ListConfig(BaseContainer, MutableSequence[Any]):
             else:
                 return None
 
-    def get(self, index: int, default_value: Any = None) -> Any:
+    def get(self, index: SupportsIndex, default_value: Any = None) -> Any:
         try:
             if self._is_none():
                 raise TypeError("Cannot get from a ListConfig object representing None")
             if self._is_missing():
                 raise MissingMandatoryValue("Cannot get from a missing ListConfig")
             self._validate_get(index, None)
+            index = operator.index(index)
             assert isinstance(self.__dict__["_content"], list)
             return self._resolve_with_default(
                 key=index,
@@ -457,7 +465,7 @@ class ListConfig(BaseContainer, MutableSequence[Any]):
             self._format_and_raise(key=index, value=None, cause=e)
             assert False
 
-    def pop(self, index: int = -1) -> Any:
+    def pop(self, index: SupportsIndex = -1) -> Any:
         try:
             if self._get_flag("readonly"):
                 raise ReadonlyConfigError("Cannot pop from read-only ListConfig")
@@ -466,6 +474,8 @@ class ListConfig(BaseContainer, MutableSequence[Any]):
             if self._is_missing():
                 raise MissingMandatoryValue("Cannot pop from a missing ListConfig")
 
+            self._validate_get(index)
+            index = operator.index(index)
             assert isinstance(self.__dict__["_content"], list)
             node = self._get_child(index)
             assert isinstance(node, Node)
@@ -493,18 +503,16 @@ class ListConfig(BaseContainer, MutableSequence[Any]):
             if self._is_missing():
                 raise MissingMandatoryValue("Cannot sort a missing ListConfig")
 
-            if key is None:
-
-                def key1(x: Any) -> Any:
-                    return x._value()
-
-            else:
-
-                def key1(x: Any) -> Any:
-                    return key(x._value())
+            def key1(node: Node) -> Any:
+                value = self._resolve_with_default(key=node._key(), value=node)
+                return value if key is None else key(value)
 
             assert isinstance(self.__dict__["_content"], list)
-            self.__dict__["_content"].sort(key=key1, reverse=reverse)
+            # Keep the config available while resolving values and evaluating keys.
+            self.__dict__["_content"][:] = sorted(
+                self.__dict__["_content"], key=key1, reverse=reverse
+            )
+            self._update_keys()
 
         except Exception as e:
             self._format_and_raise(key=None, value=None, cause=e)
