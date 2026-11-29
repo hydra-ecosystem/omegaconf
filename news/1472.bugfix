@@ -1,0 +1,1 @@
+Fix ``DictConfig.setdefault()`` to return the stored value after insertion, including wrapped containers and converted values.
