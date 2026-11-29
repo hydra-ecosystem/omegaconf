@@ -24,7 +24,7 @@
     "1460": "2026-11-27",
     "459": "2026-09-25"
   },
-  "generated_at": "2026-11-29T05:54:55Z",
+  "generated_at": "2026-11-29T06:10:27Z",
   "issues": {
     "1024": {
       "category": "Enhancement",
@@ -424,11 +424,13 @@
         "bug",
         "dictconfig"
       ],
-      "pr_numbers": [],
+      "pr_numbers": [
+        "1476"
+      ],
       "state": "OPEN",
-      "status": "not started",
+      "status": "in progress",
       "title": "DictConfig.setdefault returns a detached default instead of the stored value",
-      "updated_at": "2026-11-28T16:44:20Z"
+      "updated_at": "2026-11-29T06:09:12Z"
     },
     "1473": {
       "category": "Bug",
@@ -450,11 +452,13 @@
         "bug",
         "dictconfig"
       ],
-      "pr_numbers": [],
+      "pr_numbers": [
+        "1476"
+      ],
       "state": "OPEN",
-      "status": "not started",
+      "status": "in progress",
       "title": "DictConfig.clear resolves values and can fail after partially deleting entries",
-      "updated_at": "2026-11-28T16:44:56Z"
+      "updated_at": "2026-11-29T06:09:12Z"
     },
     "1475": {
       "category": "Bug",

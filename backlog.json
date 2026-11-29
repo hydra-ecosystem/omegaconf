@@ -1,6 +1,6 @@
 {
   "generated_on": "2026-11-29",
-  "generated_at": "2026-11-29T05:54:55Z",
+  "generated_at": "2026-11-29T06:10:27Z",
   "repo": "hydra-ecosystem/omegaconf",
   "summary": {
     "open_total": 40,
@@ -46,7 +46,7 @@
       {
         "status": "in progress",
         "emoji": "🔄",
-        "count": 0
+        "count": 2
       },
       {
         "status": "community PR",
@@ -61,7 +61,7 @@
       {
         "status": "not started",
         "emoji": "⬜",
-        "count": 40
+        "count": 38
       },
       {
         "status": "done",
@@ -71,6 +71,48 @@
     ]
   },
   "issues": [
+    {
+      "number": 1472,
+      "title": "DictConfig.setdefault returns a detached default instead of the stored value",
+      "category": "Bug",
+      "category_emoji": "🐛",
+      "status": "in progress",
+      "status_emoji": "🔄",
+      "prs": [
+        {
+          "number": 1476,
+          "url": "https://github.com/hydra-ecosystem/omegaconf/pull/1476"
+        }
+      ],
+      "created": "2026-11-28",
+      "updated": "2026-11-29",
+      "labels": [
+        "bug",
+        "dictconfig"
+      ],
+      "url": "https://github.com/hydra-ecosystem/omegaconf/issues/1472"
+    },
+    {
+      "number": 1474,
+      "title": "DictConfig.clear resolves values and can fail after partially deleting entries",
+      "category": "Bug",
+      "category_emoji": "🐛",
+      "status": "in progress",
+      "status_emoji": "🔄",
+      "prs": [
+        {
+          "number": 1476,
+          "url": "https://github.com/hydra-ecosystem/omegaconf/pull/1476"
+        }
+      ],
+      "created": "2026-11-28",
+      "updated": "2026-11-29",
+      "labels": [
+        "bug",
+        "dictconfig"
+      ],
+      "url": "https://github.com/hydra-ecosystem/omegaconf/issues/1474"
+    },
     {
       "number": 91,
       "title": "Consider supporting basic operators in interpolations of numbers",
@@ -623,22 +665,6 @@
       "url": "https://github.com/hydra-ecosystem/omegaconf/issues/1471"
     },
     {
-      "number": 1472,
-      "title": "DictConfig.setdefault returns a detached default instead of the stored value",
-      "category": "Bug",
-      "category_emoji": "🐛",
-      "status": "not started",
-      "status_emoji": "⬜",
-      "prs": [],
-      "created": "2026-11-28",
-      "updated": "2026-11-28",
-      "labels": [
-        "bug",
-        "dictconfig"
-      ],
-      "url": "https://github.com/hydra-ecosystem/omegaconf/issues/1472"
-    },
-    {
       "number": 1473,
       "title": "ListConfig.sort exposes internal values and leaves child paths stale",
       "category": "Bug",
@@ -653,22 +679,6 @@
         "listconfig"
       ],
       "url": "https://github.com/hydra-ecosystem/omegaconf/issues/1473"
-    },
-    {
-      "number": 1474,
-      "title": "DictConfig.clear resolves values and can fail after partially deleting entries",
-      "category": "Bug",
-      "category_emoji": "🐛",
-      "status": "not started",
-      "status_emoji": "⬜",
-      "prs": [],
-      "created": "2026-11-28",
-      "updated": "2026-11-28",
-      "labels": [
-        "bug",
-        "dictconfig"
-      ],
-      "url": "https://github.com/hydra-ecosystem/omegaconf/issues/1474"
     },
     {
       "number": 1475,
@@ -885,6 +895,24 @@
       "url": "https://github.com/hydra-ecosystem/omegaconf/issues/1391"
     },
     {
+      "number": 1414,
+      "title": "Optimization pass: access and merge performance",
+      "category": "Enhancement",
+      "category_emoji": "✨",
+      "status": "done",
+      "status_emoji": "✅",
+      "prs": [
+        {
+          "number": 1415,
+          "url": "https://github.com/hydra-ecosystem/omegaconf/pull/1415"
+        }
+      ],
+      "created": "2026-10-09",
+      "updated": "2026-11-28",
+      "labels": [],
+      "url": "https://github.com/hydra-ecosystem/omegaconf/issues/1414"
+    },
+    {
       "number": 1423,
       "title": "OmegaConf.missing_keys() returns unescaped paths for keys containing \".\", \"[\", \"]\" or \"=\"",
       "category": "Bug",
@@ -1083,27 +1111,49 @@
       "updated": "2026-11-27",
       "labels": [],
       "url": "https://github.com/hydra-ecosystem/omegaconf/issues/1460"
-    },
-    {
-      "number": 1414,
-      "title": "Optimization pass: access and merge performance",
-      "category": "Enhancement",
-      "category_emoji": "✨",
-      "status": "done",
-      "status_emoji": "✅",
-      "prs": [
-        {
-          "number": 1415,
-          "url": "https://github.com/hydra-ecosystem/omegaconf/pull/1415"
-        }
-      ],
-      "created": "2026-10-09",
-      "updated": "2026-11-28",
-      "labels": [],
-      "url": "https://github.com/hydra-ecosystem/omegaconf/issues/1414"
     }
   ],
   "updates": [
+    {
+      "ts": "2026-11-29T06:10:27Z",
+      "kind": "pr",
+      "issue": 1474,
+      "issue_url": "https://github.com/hydra-ecosystem/omegaconf/issues/1474",
+      "title": "DictConfig.clear resolves values and can fail after partially deleting entries",
+      "detail": "linked #1476"
+    },
+    {
+      "ts": "2026-11-29T06:10:27Z",
+      "kind": "pr",
+      "issue": 1472,
+      "issue_url": "https://github.com/hydra-ecosystem/omegaconf/issues/1472",
+      "title": "DictConfig.setdefault returns a detached default instead of the stored value",
+      "detail": "linked #1476"
+    },
+    {
+      "ts": "2026-11-29T06:10:27Z",
+      "kind": "status",
+      "issue": 1474,
+      "issue_url": "https://github.com/hydra-ecosystem/omegaconf/issues/1474",
+      "title": "DictConfig.clear resolves values and can fail after partially deleting entries",
+      "detail": "not started → in progress",
+      "pr": {
+        "number": 1476,
+        "url": "https://github.com/hydra-ecosystem/omegaconf/pull/1476"
+      }
+    },
+    {
+      "ts": "2026-11-29T06:10:27Z",
+      "kind": "status",
+      "issue": 1472,
+      "issue_url": "https://github.com/hydra-ecosystem/omegaconf/issues/1472",
+      "title": "DictConfig.setdefault returns a detached default instead of the stored value",
+      "detail": "not started → in progress",
+      "pr": {
+        "number": 1476,
+        "url": "https://github.com/hydra-ecosystem/omegaconf/pull/1476"
+      }
+    },
     {
       "ts": "2026-11-29T05:54:55Z",
       "kind": "closed",
@@ -2769,40 +2819,6 @@
       "issue": 144,
       "issue_url": "https://github.com/omry/omegaconf/issues/144",
       "title": "Full Union type support in structured configs"
-    },
-    {
-      "ts": "2026-07-24T11:55:18Z",
-      "kind": "closed",
-      "issue": 144,
-      "issue_url": "https://github.com/omry/omegaconf/issues/144",
-      "title": "Full Union type support in structured configs"
-    },
-    {
-      "ts": "2026-07-24T11:53:15Z",
-      "kind": "closed",
-      "issue": 1275,
-      "issue_url": "https://github.com/omry/omegaconf/issues/1275",
-      "title": "Support Union of Structured Configs (dataclasses/attr classes)"
-    },
-    {
-      "ts": "2026-07-24T07:34:41Z",
-      "kind": "pr",
-      "issue": 1275,
-      "issue_url": "https://github.com/omry/omegaconf/issues/1275",
-      "title": "Support Union of Structured Configs (dataclasses/attr classes)",
-      "detail": "linked #1354"
-    },
-    {
-      "ts": "2026-07-24T07:34:41Z",
-      "kind": "status",
-      "issue": 1275,
-      "issue_url": "https://github.com/omry/omegaconf/issues/1275",
-      "title": "Support Union of Structured Configs (dataclasses/attr classes)",
-      "detail": "not started → in progress",
-      "pr": {
-        "number": 1354,
-        "url": "https://github.com/omry/omegaconf/pull/1354"
-      }
     }
   ]
 }
