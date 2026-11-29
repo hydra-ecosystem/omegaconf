@@ -56,5 +56,31 @@ replace the whole tuple when you need different tuple contents. The
 [upgrade guide](../migration/2.4#tuple-inputs-no-longer-become-mutable-lists) explains the change from
 earlier releases.
 
+Starting with 2.4.1, sequence access accepts integer-like objects implementing
+Python's `__index__` protocol. List assignment and `pop()` accept them too.
+Extending a list with itself, including `cfg += cfg`, appends its original
+elements once:
+
+```python
+>>> values = OmegaConf.create([1, 2])
+>>> values.extend(values)
+>>> list(values)
+[1, 2, 1, 2]
+
+```
+
+`ListConfig.sort()` compares the public resolved values. Its key function
+receives those same values and can read the config while it runs. Sorting keeps
+the stored interpolation expressions and updates child paths to their new
+positions:
+
+```python
+>>> entries = OmegaConf.create([{"rank": 2}, {"rank": 1}])
+>>> entries.sort(key=lambda entry: entry.rank)
+>>> entries[0].rank
+1
+
+```
+
 Next, learn how to [mark a value as missing](./missing-values) when it must be
 provided later.
