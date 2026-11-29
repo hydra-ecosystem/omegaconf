@@ -1,0 +1,1 @@
+Fix ``ListConfig.sort()`` to sort public resolved values, keep the config available to key functions, and update child paths after sorting.

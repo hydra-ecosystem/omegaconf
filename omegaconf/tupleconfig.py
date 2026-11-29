@@ -1,7 +1,7 @@
 import copy
 import operator
 from collections.abc import Iterable, Iterator, Sequence
-from typing import Any, Tuple
+from typing import Any, SupportsIndex, Tuple
 
 from ._conversion_warnings import _conversion_warning_mode, _warn_implicit_conversion
 from ._utils import (
@@ -132,7 +132,7 @@ class TupleConfig(BaseContainer, Sequence[Any]):
             format_and_raise(node=None, key=key, value=None, cause=ex, msg=str(ex))
 
     def _validate_get(self, key: Any, value: Any = None) -> None:
-        if not isinstance(key, (int, slice)):
+        if not isinstance(key, (int, slice, SupportsIndex)):
             raise KeyValidationError(
                 "TupleConfig indices must be integers or slices, not $KEY_TYPE"
             )
@@ -244,12 +244,14 @@ class TupleConfig(BaseContainer, Sequence[Any]):
             flags=copy.deepcopy(self._metadata.flags),
         )
 
-    def __getitem__(self, key_or_index: int | slice) -> Any:
+    def __getitem__(self, key_or_index: SupportsIndex | slice) -> Any:
         index = key_or_index
         try:
             if self._is_missing():
                 raise MissingMandatoryValue("TupleConfig is missing")
             self._validate_get(index)
+            if not isinstance(index, slice):
+                index = operator.index(index)
             if self._is_none():
                 raise TypeError(
                     "TupleConfig object representing None is not subscriptable"
@@ -347,6 +349,8 @@ class TupleConfig(BaseContainer, Sequence[Any]):
                 )
             if validate_access:
                 self._validate_get(key)
+            if not isinstance(key, slice):
+                key = operator.index(key)
 
             content = self.__dict__["_content"]
             assert isinstance(content, list)
@@ -363,8 +367,10 @@ class TupleConfig(BaseContainer, Sequence[Any]):
                 self._format_and_raise(key=key, value=None, cause=ex)
             return None
 
-    def get(self, index: int, default_value: Any = None) -> Any:
+    def get(self, index: SupportsIndex, default_value: Any = None) -> Any:
         try:
+            self._validate_get(index)
+            index = operator.index(index)
             node = self._get_node(index)
             assert isinstance(node, Node)
             return self._resolve_with_default(index, node, default_value)
