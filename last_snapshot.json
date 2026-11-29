@@ -24,7 +24,7 @@
     "1460": "2026-11-27",
     "459": "2026-09-25"
   },
-  "generated_at": "2026-11-29T06:37:12Z",
+  "generated_at": "2026-11-29T07:10:25Z",
   "issues": {
     "1024": {
       "category": "Enhancement",
@@ -411,11 +411,13 @@
         "bug",
         "listconfig"
       ],
-      "pr_numbers": [],
+      "pr_numbers": [
+        "1477"
+      ],
       "state": "OPEN",
-      "status": "not started",
+      "status": "in progress",
       "title": "ListConfig self-extension keeps consuming appended elements",
-      "updated_at": "2026-11-28T16:44:04Z"
+      "updated_at": "2026-11-29T07:09:10Z"
     },
     "1472": {
       "category": "Bug",
@@ -439,11 +441,13 @@
         "bug",
         "listconfig"
       ],
-      "pr_numbers": [],
+      "pr_numbers": [
+        "1477"
+      ],
       "state": "OPEN",
-      "status": "not started",
+      "status": "in progress",
       "title": "ListConfig.sort exposes internal values and leaves child paths stale",
-      "updated_at": "2026-11-28T16:44:38Z"
+      "updated_at": "2026-11-29T07:09:11Z"
     },
     "1474": {
       "category": "Bug",
@@ -467,11 +471,13 @@
         "bug",
         "listconfig"
       ],
-      "pr_numbers": [],
+      "pr_numbers": [
+        "1477"
+      ],
       "state": "OPEN",
-      "status": "not started",
+      "status": "in progress",
       "title": "Sequence access inconsistently accepts integer-like indices implementing __index__",
-      "updated_at": "2026-11-28T16:45:14Z"
+      "updated_at": "2026-11-29T07:09:12Z"
     },
     "537": {
       "category": "Refactor",
