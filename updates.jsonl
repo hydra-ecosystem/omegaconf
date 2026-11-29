@@ -336,3 +336,4 @@
 {"ts": "2026-11-28T18:20:18Z", "kind": "closed", "issue": 1459, "issue_url": "https://github.com/hydra-ecosystem/omegaconf/issues/1459", "title": "Support literal strings in structured validation and to_object()"}
 {"ts": "2026-11-28T21:35:18Z", "kind": "status", "issue": 1414, "issue_url": "https://github.com/hydra-ecosystem/omegaconf/issues/1414", "title": "Optimization pass: access and merge performance", "detail": "not started → in progress", "pr": {"number": 1415, "url": "https://github.com/hydra-ecosystem/omegaconf/pull/1415"}}
 {"ts": "2026-11-28T21:35:18Z", "kind": "pr", "issue": 1414, "issue_url": "https://github.com/hydra-ecosystem/omegaconf/issues/1414", "title": "Optimization pass: access and merge performance", "detail": "linked #1415"}
+{"ts": "2026-11-29T05:54:55Z", "kind": "closed", "issue": 1414, "issue_url": "https://github.com/hydra-ecosystem/omegaconf/issues/1414", "title": "Optimization pass: access and merge performance"}

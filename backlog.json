@@ -1,27 +1,27 @@
 {
-  "generated_on": "2026-11-28",
-  "generated_at": "2026-11-28T22:08:21Z",
+  "generated_on": "2026-11-29",
+  "generated_at": "2026-11-29T05:54:55Z",
   "repo": "hydra-ecosystem/omegaconf",
   "summary": {
-    "open_total": 41,
+    "open_total": 40,
     "by_category": [
       {
         "category": "Bug",
         "emoji": "🐛",
         "count": 8,
-        "percentage": 19.5
+        "percentage": 20.0
       },
       {
         "category": "Enhancement",
         "emoji": "✨",
-        "count": 29,
-        "percentage": 70.7
+        "count": 28,
+        "percentage": 70.0
       },
       {
         "category": "Documentation",
         "emoji": "📄",
         "count": 1,
-        "percentage": 2.4
+        "percentage": 2.5
       },
       {
         "category": "Question",
@@ -33,20 +33,20 @@
         "category": "Refactor",
         "emoji": "🔧",
         "count": 2,
-        "percentage": 4.9
+        "percentage": 5.0
       },
       {
         "category": "Build",
         "emoji": "🏗️",
         "count": 1,
-        "percentage": 2.4
+        "percentage": 2.5
       }
     ],
     "by_status": [
       {
         "status": "in progress",
         "emoji": "🔄",
-        "count": 1
+        "count": 0
       },
       {
         "status": "community PR",
@@ -66,29 +66,11 @@
       {
         "status": "done",
         "emoji": "✅",
-        "count": 22
+        "count": 23
       }
     ]
   },
   "issues": [
-    {
-      "number": 1414,
-      "title": "Optimization pass: access and merge performance",
-      "category": "Enhancement",
-      "category_emoji": "✨",
-      "status": "in progress",
-      "status_emoji": "🔄",
-      "prs": [
-        {
-          "number": 1415,
-          "url": "https://github.com/hydra-ecosystem/omegaconf/pull/1415"
-        }
-      ],
-      "created": "2026-10-09",
-      "updated": "2026-11-28",
-      "labels": [],
-      "url": "https://github.com/hydra-ecosystem/omegaconf/issues/1414"
-    },
     {
       "number": 91,
       "title": "Consider supporting basic operators in interpolations of numbers",
@@ -1101,9 +1083,34 @@
       "updated": "2026-11-27",
       "labels": [],
       "url": "https://github.com/hydra-ecosystem/omegaconf/issues/1460"
+    },
+    {
+      "number": 1414,
+      "title": "Optimization pass: access and merge performance",
+      "category": "Enhancement",
+      "category_emoji": "✨",
+      "status": "done",
+      "status_emoji": "✅",
+      "prs": [
+        {
+          "number": 1415,
+          "url": "https://github.com/hydra-ecosystem/omegaconf/pull/1415"
+        }
+      ],
+      "created": "2026-10-09",
+      "updated": "2026-11-28",
+      "labels": [],
+      "url": "https://github.com/hydra-ecosystem/omegaconf/issues/1414"
     }
   ],
   "updates": [
+    {
+      "ts": "2026-11-29T05:54:55Z",
+      "kind": "closed",
+      "issue": 1414,
+      "issue_url": "https://github.com/hydra-ecosystem/omegaconf/issues/1414",
+      "title": "Optimization pass: access and merge performance"
+    },
     {
       "ts": "2026-11-28T21:35:18Z",
       "kind": "pr",
@@ -2796,13 +2803,6 @@
         "number": 1354,
         "url": "https://github.com/omry/omegaconf/pull/1354"
       }
-    },
-    {
-      "ts": "2026-07-24T04:09:24Z",
-      "kind": "closed",
-      "issue": 1271,
-      "issue_url": "https://github.com/omry/omegaconf/issues/1271",
-      "title": "Support Union[Literal[...], other_type] annotations in structured configs"
     }
   ]
 }
