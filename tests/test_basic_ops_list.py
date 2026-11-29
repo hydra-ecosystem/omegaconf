@@ -5,7 +5,7 @@ from pathlib import Path
 from textwrap import dedent
 from typing import Any, Callable, List, MutableSequence, Optional, Union
 
-from pytest import mark, param, raises
+from pytest import MonkeyPatch, mark, param, raises
 
 from omegaconf import (
     MISSING,
@@ -24,6 +24,7 @@ from omegaconf.errors import (
     InterpolationToMissingValueError,
     KeyValidationError,
     MissingMandatoryValue,
+    ReadonlyConfigError,
     UnsupportedValueType,
     ValidationError,
 )
@@ -743,6 +744,75 @@ def test_extend_tupleconfig() -> None:
     assert lst == [1, 2, 3, 4, 5]
 
 
+@mark.parametrize("inplace", [False, True], ids=["extend", "iadd"])
+def test_extend_self_terminates(monkeypatch: MonkeyPatch, inplace: bool) -> None:
+    cfg = OmegaConf.create([1, 2])
+    append = ListConfig.append
+
+    def bounded_append(self: ListConfig, value: Any) -> None:
+        assert len(self) < 4, "self-extension did not terminate"
+        append(self, value)
+
+    monkeypatch.setattr(ListConfig, "append", bounded_append)
+    original = cfg
+    if inplace:
+        cfg += cfg
+    else:
+        cfg.extend(cfg)
+    assert cfg is original
+    assert cfg == [1, 2, 1, 2]
+    validate_list_keys(cfg)
+
+
+@mark.parametrize(
+    "cfg",
+    [ListConfig(content=[10, 20]), TupleConfig(content=(10, 20))],
+    ids=["list", "tuple"],
+)
+def test_sequence_accepts_index_protocol(cfg: ListConfig | TupleConfig) -> None:
+    class Index:
+        def __index__(self) -> int:
+            return -1
+
+    index = Index()
+    assert cfg[index] == 20
+    assert cfg.get(index) == 20
+
+
+def test_list_mutation_accepts_index_protocol() -> None:
+    class Index:
+        def __index__(self) -> int:
+            return 1
+
+    cfg: ListConfig = ListConfig(content=[10, 20, 30])
+    index = Index()
+    cfg[index] = {"value": 99}
+    assert cfg[1].value == 99
+    validate_list_keys(cfg)
+    popped = cfg.pop(index)
+    assert popped == {"value": 99}
+    assert cfg == [10, 30]
+    validate_list_keys(cfg)
+
+
+def test_assignment_normalizes_index_before_error() -> None:
+    class Index:
+        calls = 0
+
+        def __index__(self) -> int:
+            self.calls += 1
+            if self.calls > 1:
+                raise RuntimeError("index converted twice")
+            return 1
+
+    cfg = ListConfig(content=[10, 20])
+    OmegaConf.set_readonly(cfg, True)
+    index = Index()
+    with raises(ReadonlyConfigError, match=r"full_key: \[1\]"):
+        cfg[index] = 99
+    assert index.calls == 1
+
+
 def test_extend_rejects_unsupported_input_type() -> None:
     lst = OmegaConf.create([1, 2, 3])
     value: Any = 123
@@ -856,12 +926,61 @@ def test_sort() -> None:
     c = OmegaConf.create(["bbb", "aa", "c"])
     c.sort()
     assert ["aa", "bbb", "c"] == c
+    validate_list_keys(c)
     c.sort(reverse=True)
     assert ["c", "bbb", "aa"] == c
+    validate_list_keys(c)
     c.sort(key=len)
     assert ["c", "aa", "bbb"] == c
+    validate_list_keys(c)
     c.sort(key=len, reverse=True)
     assert ["bbb", "aa", "c"] == c
+    validate_list_keys(c)
+
+
+def test_sort_key_receives_public_containers() -> None:
+    cfg = OmegaConf.create([{"value": 2}, {"value": 1}])
+    first = cfg[0]
+    cfg.sort(key=lambda item: item["value"])
+    assert cfg == [{"value": 1}, {"value": 2}]
+    assert cfg[1] is first
+    validate_list_keys(cfg)
+
+
+@mark.parametrize("key", [None, lambda item: item + 3])
+def test_sort_resolves_interpolations(key: Any) -> None:
+    cfg = OmegaConf.create({"value": 1, "seq": [3, "${value}"]})
+    cfg.seq.sort(key=key)
+    assert list(cfg.seq) == [1, 3]
+    assert OmegaConf.to_container(cfg.seq) == ["${value}", 3]
+
+
+def test_sort_keeps_config_available_to_keys() -> None:
+    cfg = OmegaConf.create([3, 1, 2])
+    cfg.sort(key=lambda item: item + cfg[0])
+    assert cfg == [1, 2, 3]
+
+
+def test_sort_rejects_structural_mutation() -> None:
+    cfg = OmegaConf.create([2, 1])
+
+    def key(item: int) -> int:
+        if item == 2:
+            cfg.append(99)
+        return item
+
+    with raises(ValueError, match="list modified during sort"):
+        cfg.sort(key=key)
+    assert cfg == [2, 1, 99]
+    validate_list_keys(cfg)
+
+
+def test_sort_updates_nested_paths() -> None:
+    cfg = OmegaConf.create([[MISSING], []])
+    cfg.sort(key=len)
+    assert OmegaConf.missing_keys(cfg) == {"[1][0]"}
+    with raises(MissingMandatoryValue, match=r"full_key: \[1\]\[0\]"):
+        cfg[1][0]
 
 
 def test_insert_throws_not_changing_list() -> None:

@@ -1,0 +1,1 @@
+Accept integer-like indices implementing ``__index__`` consistently in sequence access, list assignment, and list ``pop()``.
