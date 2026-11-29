@@ -661,12 +661,13 @@ class DictConfig(BaseContainer, MutableMapping[Any, Any]):
         return dict(self.items_ex(resolve=True, keys=None)).items()
 
     def setdefault(self, key: DictKeyType, default: Any = None) -> Any:
-        if key in self:
-            ret = self.__getitem__(key)
-        else:
-            ret = default
+        if key not in self:
             self.__setitem__(key, default)
-        return ret
+        return self.__getitem__(key)
+
+    def clear(self) -> None:
+        for key in list(self.keys()):
+            del self[key]
 
     def items_ex(
         self, resolve: bool = True, keys: Sequence[DictKeyType] | None = None
