@@ -1,1 +1,1 @@
-Fix direct merges into union-typed configuration values.
+Fix an `AttributeError` when merging directly into a `UnionNode`.

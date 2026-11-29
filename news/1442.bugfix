@@ -1,1 +1,1 @@
-Fix logical keys and paths for values selected by union-typed fields.
+Fix incorrect keys and paths for union members, which broke traversal of union-typed configurations.

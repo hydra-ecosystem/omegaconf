@@ -1,1 +1,1 @@
-Fix ``ListConfig.sort()`` to sort public resolved values, keep the config available to key functions, and update child paths after sorting.
+Fix `ListConfig.sort()` failing with interpolated values or key functions that read the list, and leaving incorrect paths on reordered elements.

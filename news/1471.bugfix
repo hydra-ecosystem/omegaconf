@@ -1,1 +1,1 @@
-Fix ``ListConfig.extend(self)`` and ``cfg += cfg`` to append the original elements once and terminate.
+Fix `ListConfig.extend(self)` and `cfg += cfg` looping indefinitely.

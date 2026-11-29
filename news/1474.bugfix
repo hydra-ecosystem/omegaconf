@@ -1,1 +1,1 @@
-Fix ``DictConfig.clear()`` to delete entries without resolving interpolations or reading missing values, while preserving deletion restrictions.
+Fix `DictConfig.clear()` raising on missing values or broken interpolations, and unnecessarily calling resolvers before removing entries.
