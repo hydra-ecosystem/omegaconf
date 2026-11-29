@@ -47,6 +47,12 @@ from omegaconf import DictConfig, ListConfig, OmegaConf, ReadonlyConfigError
         ),
         param(
             {"a": 10},
+            lambda c: c.clear(),
+            raises(ReadonlyConfigError, match="a"),
+            id="dict_clear",
+        ),
+        param(
+            {"a": 10},
             lambda c: c.__delitem__("a"),
             raises(ReadonlyConfigError, match="a"),
             id="dict_delitem",
