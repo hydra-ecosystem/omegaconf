@@ -47,6 +47,18 @@ from omegaconf import DictConfig, ListConfig, OmegaConf, ReadonlyConfigError
         ),
         param(
             {"a": 10},
+            lambda c: c.popitem(),
+            raises(ReadonlyConfigError, match="a"),
+            id="dict_popitem",
+        ),
+        param(
+            {},
+            lambda c: c.popitem(),
+            raises(ReadonlyConfigError, match="Cannot pop from read-only node"),
+            id="dict_empty_popitem",
+        ),
+        param(
+            {"a": 10},
             lambda c: c.clear(),
             raises(ReadonlyConfigError, match="a"),
             id="dict_clear",

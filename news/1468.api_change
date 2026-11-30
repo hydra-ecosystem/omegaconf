@@ -1,0 +1,1 @@
+``DictConfig.popitem()`` now removes and returns entries in last-in-first-out order, matching Python ``dict.popitem()`` instead of removing the oldest entry.
