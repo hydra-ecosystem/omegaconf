@@ -1,6 +1,6 @@
 {
-  "generated_on": "2026-11-29",
-  "generated_at": "2026-11-29T16:07:37Z",
+  "generated_on": "2026-11-30",
+  "generated_at": "2026-11-30T20:05:45Z",
   "repo": "hydra-ecosystem/omegaconf",
   "summary": {
     "open_total": 35,
@@ -51,7 +51,7 @@
       {
         "status": "community PR",
         "emoji": "🤝",
-        "count": 0
+        "count": 1
       },
       {
         "status": "blocked",
@@ -61,7 +61,7 @@
       {
         "status": "not started",
         "emoji": "⬜",
-        "count": 35
+        "count": 34
       },
       {
         "status": "done",
@@ -71,6 +71,27 @@
     ]
   },
   "issues": [
+    {
+      "number": 1468,
+      "title": "DictConfig.popitem removes the first entry instead of dict's last-in-first-out order",
+      "category": "Bug",
+      "category_emoji": "🐛",
+      "status": "community PR",
+      "status_emoji": "🤝",
+      "prs": [
+        {
+          "number": 1479,
+          "url": "https://github.com/hydra-ecosystem/omegaconf/pull/1479"
+        }
+      ],
+      "created": "2026-11-28",
+      "updated": "2026-11-28",
+      "labels": [
+        "bug",
+        "dictconfig"
+      ],
+      "url": "https://github.com/hydra-ecosystem/omegaconf/issues/1468"
+    },
     {
       "number": 91,
       "title": "Consider supporting basic operators in interpolations of numbers",
@@ -558,22 +579,6 @@
         "low priority"
       ],
       "url": "https://github.com/hydra-ecosystem/omegaconf/issues/1467"
-    },
-    {
-      "number": 1468,
-      "title": "DictConfig.popitem removes the first entry instead of dict's last-in-first-out order",
-      "category": "Bug",
-      "category_emoji": "🐛",
-      "status": "not started",
-      "status_emoji": "⬜",
-      "prs": [],
-      "created": "2026-11-28",
-      "updated": "2026-11-28",
-      "labels": [
-        "bug",
-        "dictconfig"
-      ],
-      "url": "https://github.com/hydra-ecosystem/omegaconf/issues/1468"
     },
     {
       "number": 1469,
@@ -1129,6 +1134,26 @@
     }
   ],
   "updates": [
+    {
+      "ts": "2026-11-30T20:05:45Z",
+      "kind": "pr",
+      "issue": 1468,
+      "issue_url": "https://github.com/hydra-ecosystem/omegaconf/issues/1468",
+      "title": "DictConfig.popitem removes the first entry instead of dict's last-in-first-out order",
+      "detail": "linked #1479"
+    },
+    {
+      "ts": "2026-11-30T20:05:45Z",
+      "kind": "status",
+      "issue": 1468,
+      "issue_url": "https://github.com/hydra-ecosystem/omegaconf/issues/1468",
+      "title": "DictConfig.popitem removes the first entry instead of dict's last-in-first-out order",
+      "detail": "not started → community PR",
+      "pr": {
+        "number": 1479,
+        "url": "https://github.com/hydra-ecosystem/omegaconf/pull/1479"
+      }
+    },
     {
       "ts": "2026-11-29T09:40:55Z",
       "kind": "closed",
@@ -2816,21 +2841,6 @@
         "number": 1358,
         "url": "https://github.com/omry/omegaconf/pull/1358"
       }
-    },
-    {
-      "ts": "2026-08-05T19:40:54Z",
-      "kind": "closed",
-      "issue": 1330,
-      "issue_url": "https://github.com/omry/omegaconf/issues/1330",
-      "title": "`OmegaConf.resolve()` drops interpolation error context"
-    },
-    {
-      "ts": "2026-07-29T09:42:47Z",
-      "kind": "pr",
-      "issue": 1330,
-      "issue_url": "https://github.com/omry/omegaconf/issues/1330",
-      "title": "`OmegaConf.resolve()` drops interpolation error context",
-      "detail": "linked #1356"
     }
   ]
 }

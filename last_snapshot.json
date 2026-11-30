@@ -29,7 +29,7 @@
     "1475": "2026-11-29",
     "459": "2026-09-25"
   },
-  "generated_at": "2026-11-29T16:07:37Z",
+  "generated_at": "2026-11-30T20:05:45Z",
   "issues": {
     "1024": {
       "category": "Enhancement",
@@ -378,9 +378,11 @@
         "bug",
         "dictconfig"
       ],
-      "pr_numbers": [],
+      "pr_numbers": [
+        "1479"
+      ],
       "state": "OPEN",
-      "status": "not started",
+      "status": "community PR",
       "title": "DictConfig.popitem removes the first entry instead of dict's last-in-first-out order",
       "updated_at": "2026-11-28T16:42:55Z"
     },
