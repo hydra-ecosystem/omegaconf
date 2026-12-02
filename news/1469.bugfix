@@ -1,0 +1,1 @@
+Fix ``ListConfig.extend()`` and slice assignment rejecting general iterables such as ranges and generators.

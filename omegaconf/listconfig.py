@@ -253,15 +253,15 @@ class ListConfig(BaseContainer, MutableSequence[Any]):
     ) -> None:
         try:
             if isinstance(index, slice):
-                _ = iter(value)  # check iterable
                 self_indices = index.indices(len(self))
                 indexes = range(*self_indices)
+                values = list(value)
 
                 # Ensure lengths match for extended slice assignment
-                if index.step not in (None, 1):
-                    if len(indexes) != len(value):
+                if self_indices[2] != 1:
+                    if len(indexes) != len(values):
                         raise ValueError(
-                            f"attempt to assign sequence of size {len(value)}"
+                            f"attempt to assign sequence of size {len(values)}"
                             f" to extended slice of size {len(indexes)}"
                         )
 
@@ -277,15 +277,15 @@ class ListConfig(BaseContainer, MutableSequence[Any]):
                 for val_i, i in enumerate(indexes):
                     curr_index = i - only_removed
                     del work_copy[curr_index]
-                    if val_i < len(value):
-                        work_copy.insert(curr_index, value[val_i])
+                    if val_i < len(values):
+                        work_copy.insert(curr_index, values[val_i])
                     else:
                         only_removed += 1
 
                 # Insert any remaining input items
-                for val_i in range(val_i + 1, len(value)):
+                for val_i in range(val_i + 1, len(values)):
                     curr_index += 1  # pyrefly: ignore[unbound-name]
-                    work_copy.insert(curr_index, value[val_i])
+                    work_copy.insert(curr_index, values[val_i])
 
                 # Reinitialize self with work_copy
                 self.clear()
@@ -349,13 +349,6 @@ class ListConfig(BaseContainer, MutableSequence[Any]):
             assert False
 
     def extend(self, lst: Iterable[Any]) -> None:
-        from omegaconf.tupleconfig import TupleConfig
-
-        if not isinstance(lst, (tuple, list, ListConfig, TupleConfig)):
-            raise TypeError(
-                "ListConfig.extend() expected a list, tuple, ListConfig, "
-                f"or TupleConfig, got {type(lst).__name__}"
-            )
         if lst is self:
             lst = list(self)
         for x in lst:
@@ -599,19 +592,26 @@ class ListConfig(BaseContainer, MutableSequence[Any]):
             self._format_and_raise(key=None, value=None, cause=e)
             assert False
 
-    def __add__(self, other: "list[Any] | ListConfig") -> "ListConfig":
+    def _concat(self, left: Iterable[Any], right: Iterable[Any]) -> "ListConfig":
         # res is sharing this list's parent to allow interpolation to work as expected
         res = ListConfig(parent=self._get_parent(), content=[])
-        res.extend(self)
-        res.extend(other)
+        res.extend(left)
+        res.extend(right)
         return res
 
+    def __add__(self, other: "list[Any] | ListConfig") -> "ListConfig":
+        from omegaconf.tupleconfig import TupleConfig
+
+        if not isinstance(other, (tuple, list, ListConfig, TupleConfig)):
+            return NotImplemented
+        return self._concat(self, other)
+
     def __radd__(self, other: "list[Any] | ListConfig") -> "ListConfig":
-        # res is sharing this list's parent to allow interpolation to work as expected
-        res = ListConfig(parent=self._get_parent(), content=[])
-        res.extend(other)
-        res.extend(self)
-        return res
+        from omegaconf.tupleconfig import TupleConfig
+
+        if not isinstance(other, (tuple, list, ListConfig, TupleConfig)):
+            return NotImplemented
+        return self._concat(other, self)
 
     def __iadd__(self, other: Iterable[Any]) -> "ListConfig":
         self.extend(other)
