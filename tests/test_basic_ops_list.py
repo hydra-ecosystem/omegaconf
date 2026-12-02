@@ -922,6 +922,21 @@ def test_count(src: List[Any], item: Any, count: int) -> None:
     assert lst.count(item) == count
 
 
+def test_nan_sequence_search() -> None:
+    nan = float("nan")
+    lst = OmegaConf.create([1.0, nan, 2.0])
+    assert lst.count(lst[1]) == 1
+    assert lst[1] in lst
+    assert lst.index(lst[1]) == 1
+    # A distinct NaN object is not found.
+    assert lst.count(float("nan")) == 0
+    assert float("nan") not in lst
+    with raises(ValueError):
+        lst.index(float("nan"))
+    lst.remove(lst[1])
+    assert list(lst) == [1.0, 2.0]
+
+
 def test_sort() -> None:
     c = OmegaConf.create(["bbb", "aa", "c"])
     c.sort()

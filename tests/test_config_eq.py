@@ -168,6 +168,30 @@ def test_config_eq_mismatch_types() -> None:
     assert c1 != c2
 
 
+def test_nan_identity_equality() -> None:
+    # Like native containers, a config holding NaN compares equal to itself
+    # and sequence search finds the identical stored value, while distinct
+    # NaN objects still compare unequal.
+    nan = float("nan")
+    for cfg in (
+        OmegaConf.create([nan]),
+        OmegaConf.create((nan,)),
+        OmegaConf.create({"v": nan}),
+    ):
+        assert cfg == cfg
+        assert not cfg != cfg
+
+    # Two configs holding the identical NaN object are equal.
+    assert OmegaConf.create([nan]) == OmegaConf.create([nan])
+    assert OmegaConf.create({"v": nan}) == {"v": nan}
+    assert OmegaConf.create((nan,)) == (nan,)
+
+    # Distinct NaN objects stay unequal.
+    assert OmegaConf.create([nan]) != OmegaConf.create([float("nan")])
+    assert OmegaConf.create({"v": nan}) != OmegaConf.create({"v": float("nan")})
+    assert OmegaConf.create((nan,)) != (float("nan"),)
+
+
 def test_dict_not_eq_with_another_class() -> None:
     assert OmegaConf.create({}) != "string"
     assert OmegaConf.create([]) != "string"

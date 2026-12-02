@@ -384,7 +384,8 @@ class TupleConfig(BaseContainer, Sequence[Any]):
         start = 0 if start is None else start
         stop = len(self) if stop is None else stop
         for index in range(*slice(start, stop).indices(len(self))):
-            if self[index] == item:
+            value = self[index]
+            if value is item or value == item:
                 return index
         self._format_and_raise(
             key=None,
@@ -394,7 +395,7 @@ class TupleConfig(BaseContainer, Sequence[Any]):
         assert False
 
     def count(self, item: Any) -> int:
-        return sum(1 for value in self if value == item)
+        return sum(1 for value in self if value is item or value == item)
 
     def __eq__(self, other: Any) -> bool:
         if isinstance(other, TupleConfig):
@@ -417,7 +418,7 @@ class TupleConfig(BaseContainer, Sequence[Any]):
             if self._is_none() or self._is_interpolation():
                 return False
             return len(self) == len(other) and all(
-                self[index] == other[index] for index in range(len(self))
+                a is b or a == b for a, b in zip(self, other)
             )
         return False
 
@@ -460,7 +461,7 @@ class TupleConfig(BaseContainer, Sequence[Any]):
         return self._iter_ex(resolve=True)
 
     def __contains__(self, item: Any) -> bool:
-        return any(value == item for value in self)
+        return any(value is item or value == item for value in self)
 
     def __add__(self, other: Any) -> "TupleConfig":
         if isinstance(other, TupleConfig):

@@ -1,0 +1,1 @@
+Configs holding NaN now compare equal to themselves, and list and tuple search (count, index, membership) now finds the identical stored NaN value. Distinct NaN values still compare unequal.

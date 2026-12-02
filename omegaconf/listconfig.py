@@ -386,7 +386,7 @@ class ListConfig(BaseContainer, MutableSequence[Any]):
         found_idx = -1
         for idx in range(start, end):
             item = self[idx]
-            if x == item:
+            if x is item or x == item:
                 found_idx = idx
                 break
         if found_idx != -1:
@@ -402,7 +402,7 @@ class ListConfig(BaseContainer, MutableSequence[Any]):
     def count(self, x: Any) -> int:
         c = 0
         for item in self:
-            if item == x:
+            if item is x or item == x:
                 c = c + 1
         return c
 
@@ -630,7 +630,7 @@ class ListConfig(BaseContainer, MutableSequence[Any]):
         lst = self.__dict__["_content"]
         for x in lst:
             x = x._dereference_node()
-            if x == item:
+            if _get_value(x) is item or x == item:
                 return True
         return False
 
