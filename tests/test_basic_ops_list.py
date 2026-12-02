@@ -1452,6 +1452,29 @@ def test_setitem_slice_self_referential_generator() -> None:
     assert cfg == native
 
 
+def test_setitem_slice_generator_shortening_target() -> None:
+    def _clear_and_yield(seq: Any) -> Any:
+        seq.clear()
+        yield 9
+
+    native = [0, 1, 2]
+    native[1:2] = _clear_and_yield(native)
+    cfg = OmegaConf.create([0, 1, 2])
+    cfg[1:2] = _clear_and_yield(cfg)
+    assert cfg == native
+
+    def _pop_and_yield(seq: Any) -> Any:
+        seq.pop()
+        seq.pop()
+        yield 99
+
+    native2 = [0, 1, 2, 3]
+    native2[3:4] = _pop_and_yield(native2)
+    cfg2 = OmegaConf.create([0, 1, 2, 3])
+    cfg2[3:4] = _pop_and_yield(cfg2)
+    assert cfg2 == native2
+
+
 def test_setitem_slice_zero_step_does_not_consume_generator() -> None:
     cfg = OmegaConf.create([0, 1, 2])
     gen = (x for x in [9])

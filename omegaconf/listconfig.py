@@ -254,8 +254,14 @@ class ListConfig(BaseContainer, MutableSequence[Any]):
         try:
             if isinstance(index, slice):
                 self_indices = index.indices(len(self))
-                indexes = range(*self_indices)
                 values = list(value)
+
+                if self_indices[2] == 1:
+                    n = len(self)
+                    start = min(self_indices[0], n)
+                    stop = max(start, min(self_indices[1], n))
+                    self_indices = (start, stop, 1)
+                indexes = range(*self_indices)
 
                 # Ensure lengths match for extended slice assignment
                 if self_indices[2] != 1:
