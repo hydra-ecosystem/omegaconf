@@ -626,7 +626,15 @@ class TupleConfig(BaseContainer, Sequence[Any]):
                             else item_type
                         ),
                         key=index,
-                        value=_get_value(item) if isinstance(item, ValueNode) else item,
+                        value=(
+                            _get_value(item)
+                            if isinstance(item, ValueNode)
+                            and (
+                                item_type is not Any
+                                or self._get_flag("allow_objects") is not True
+                            )
+                            else item
+                        ),
                         is_optional=optional,
                         parent=self,
                     )
