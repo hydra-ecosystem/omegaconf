@@ -14,6 +14,7 @@ from ._utils import (
     _ensure_container,
     _find_eq,
     _get_value,
+    _is_identical_value,
     _is_interpolation,
     _is_missing_literal,
     _is_missing_value,
@@ -921,13 +922,16 @@ class BaseContainer(Container, ABC):
         elif not v1_inter and not v2_inter:
             v1 = _get_value(v1)
             v2 = _get_value(v2)
-            ret = v1 is v2 or v1 == v2
+            # Containers compare by content, which resolves any
+            # interpolations inside them; the identity shortcut below
+            # applies to plain values only (e.g. the identical NaN).
+            ret = _is_identical_value(v1, v2) or v1 == v2
             assert isinstance(ret, bool)
             return ret
         else:
             dv1 = _get_value(dv1)
             dv2 = _get_value(dv2)
-            ret = dv1 is dv2 or dv1 == dv2
+            ret = _is_identical_value(dv1, dv2) or dv1 == dv2
             assert isinstance(ret, bool)
             return ret
 

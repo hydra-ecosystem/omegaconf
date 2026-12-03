@@ -192,6 +192,31 @@ def test_nan_identity_equality() -> None:
     assert OmegaConf.create((nan,)) != (float("nan"),)
 
 
+def test_config_eq_resolves_nested_interpolations(restore_resolvers: Any) -> None:
+    # Comparing a config with itself must resolve interpolations inside
+    # nested containers instead of accepting them by identity: the
+    # identity shortcut applies to plain values only (e.g. NaN).
+    calls = 0
+
+    def tick() -> int:
+        nonlocal calls
+        calls += 1
+        return calls
+
+    OmegaConf.register_resolver("tick", tick, use_cache=False)
+
+    cfg = OmegaConf.create({"a": {"x": "${tick:}"}})
+    assert cfg != cfg
+    assert calls == 2
+
+    # The same holds for sequence search and tuple equality.
+    lst = OmegaConf.create([{"x": "${tick:}"}])
+    assert lst.count(lst[0]) == 0
+    assert lst[0] not in lst
+    tup = OmegaConf.create(({"x": "${tick:}"},))
+    assert tup != tup
+
+
 def test_dict_not_eq_with_another_class() -> None:
     assert OmegaConf.create({}) != "string"
     assert OmegaConf.create([]) != "string"
