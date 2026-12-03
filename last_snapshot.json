@@ -29,7 +29,7 @@
     "1475": "2026-11-29",
     "459": "2026-09-25"
   },
-  "generated_at": "2026-12-03T12:01:00Z",
+  "generated_at": "2026-12-03T13:41:23Z",
   "issues": {
     "1024": {
       "category": "Enhancement",
@@ -425,7 +425,7 @@
       "state": "OPEN",
       "status": "in progress",
       "title": "Untyped tuple construction loses explicitly wrapped runtime objects in 2.4.1rc3",
-      "updated_at": "2026-12-03T11:59:41Z"
+      "updated_at": "2026-12-03T12:08:03Z"
     },
     "537": {
       "category": "Refactor",
