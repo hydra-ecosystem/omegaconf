@@ -1,6 +1,6 @@
 {
   "generated_on": "2026-12-03",
-  "generated_at": "2026-12-03T11:12:52Z",
+  "generated_at": "2026-12-03T12:01:00Z",
   "repo": "hydra-ecosystem/omegaconf",
   "summary": {
     "open_total": 36,
@@ -46,7 +46,7 @@
       {
         "status": "in progress",
         "emoji": "🔄",
-        "count": 0
+        "count": 1
       },
       {
         "status": "community PR",
@@ -61,7 +61,7 @@
       {
         "status": "not started",
         "emoji": "⬜",
-        "count": 33
+        "count": 32
       },
       {
         "status": "done",
@@ -71,6 +71,24 @@
     ]
   },
   "issues": [
+    {
+      "number": 1482,
+      "title": "Untyped tuple construction loses explicitly wrapped runtime objects in 2.4.1rc3",
+      "category": "Enhancement",
+      "category_emoji": "✨",
+      "status": "in progress",
+      "status_emoji": "🔄",
+      "prs": [
+        {
+          "number": 1483,
+          "url": "https://github.com/hydra-ecosystem/omegaconf/pull/1483"
+        }
+      ],
+      "created": "2026-12-03",
+      "updated": "2026-12-03",
+      "labels": [],
+      "url": "https://github.com/hydra-ecosystem/omegaconf/issues/1482"
+    },
     {
       "number": 1467,
       "title": "Container equality and sequence search miss Python's identity semantics for NaN",
@@ -622,19 +640,6 @@
       "url": "https://github.com/hydra-ecosystem/omegaconf/issues/1470"
     },
     {
-      "number": 1482,
-      "title": "Untyped tuple construction loses explicitly wrapped runtime objects in 2.4.1rc3",
-      "category": "Enhancement",
-      "category_emoji": "✨",
-      "status": "not started",
-      "status_emoji": "⬜",
-      "prs": [],
-      "created": "2026-12-03",
-      "updated": "2026-12-03",
-      "labels": [],
-      "url": "https://github.com/hydra-ecosystem/omegaconf/issues/1482"
-    },
-    {
       "number": 459,
       "title": "Consider deprecating assignment of strings to non-string nodes like IntegerNode / FloatNode",
       "category": "Enhancement",
@@ -1157,6 +1162,26 @@
     }
   ],
   "updates": [
+    {
+      "ts": "2026-12-03T12:01:00Z",
+      "kind": "pr",
+      "issue": 1482,
+      "issue_url": "https://github.com/hydra-ecosystem/omegaconf/issues/1482",
+      "title": "Untyped tuple construction loses explicitly wrapped runtime objects in 2.4.1rc3",
+      "detail": "linked #1483"
+    },
+    {
+      "ts": "2026-12-03T12:01:00Z",
+      "kind": "status",
+      "issue": 1482,
+      "issue_url": "https://github.com/hydra-ecosystem/omegaconf/issues/1482",
+      "title": "Untyped tuple construction loses explicitly wrapped runtime objects in 2.4.1rc3",
+      "detail": "not started → in progress",
+      "pr": {
+        "number": 1483,
+        "url": "https://github.com/hydra-ecosystem/omegaconf/pull/1483"
+      }
+    },
     {
       "ts": "2026-12-03T11:12:52Z",
       "kind": "new",
@@ -2850,20 +2875,6 @@
         "number": 1361,
         "url": "https://github.com/omry/omegaconf/pull/1361"
       }
-    },
-    {
-      "ts": "2026-08-07T19:41:51Z",
-      "kind": "new",
-      "issue": 1360,
-      "issue_url": "https://github.com/omry/omegaconf/issues/1360",
-      "title": "OmegaConf.merge fails when a typed null DictConfig is the merge root"
-    },
-    {
-      "ts": "2026-08-07T08:25:42Z",
-      "kind": "closed",
-      "issue": 1333,
-      "issue_url": "https://github.com/omry/omegaconf/issues/1333",
-      "title": "Consider making OmegaConf configs unhashable"
     }
   ]
 }
