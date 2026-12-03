@@ -1,27 +1,27 @@
 {
   "generated_on": "2026-12-03",
-  "generated_at": "2026-12-03T13:41:23Z",
+  "generated_at": "2026-12-03T13:53:08Z",
   "repo": "hydra-ecosystem/omegaconf",
   "summary": {
-    "open_total": 36,
+    "open_total": 35,
     "by_category": [
       {
         "category": "Bug",
         "emoji": "🐛",
         "count": 3,
-        "percentage": 8.3
+        "percentage": 8.6
       },
       {
         "category": "Enhancement",
         "emoji": "✨",
-        "count": 29,
-        "percentage": 80.6
+        "count": 28,
+        "percentage": 80.0
       },
       {
         "category": "Documentation",
         "emoji": "📄",
         "count": 1,
-        "percentage": 2.8
+        "percentage": 2.9
       },
       {
         "category": "Question",
@@ -33,20 +33,20 @@
         "category": "Refactor",
         "emoji": "🔧",
         "count": 2,
-        "percentage": 5.6
+        "percentage": 5.7
       },
       {
         "category": "Build",
         "emoji": "🏗️",
         "count": 1,
-        "percentage": 2.8
+        "percentage": 2.9
       }
     ],
     "by_status": [
       {
         "status": "in progress",
         "emoji": "🔄",
-        "count": 1
+        "count": 0
       },
       {
         "status": "community PR",
@@ -66,29 +66,11 @@
       {
         "status": "done",
         "emoji": "✅",
-        "count": 28
+        "count": 29
       }
     ]
   },
   "issues": [
-    {
-      "number": 1482,
-      "title": "Untyped tuple construction loses explicitly wrapped runtime objects in 2.4.1rc3",
-      "category": "Enhancement",
-      "category_emoji": "✨",
-      "status": "in progress",
-      "status_emoji": "🔄",
-      "prs": [
-        {
-          "number": 1483,
-          "url": "https://github.com/hydra-ecosystem/omegaconf/pull/1483"
-        }
-      ],
-      "created": "2026-12-03",
-      "updated": "2026-12-03",
-      "labels": [],
-      "url": "https://github.com/hydra-ecosystem/omegaconf/issues/1482"
-    },
     {
       "number": 1467,
       "title": "Container equality and sequence search miss Python's identity semantics for NaN",
@@ -1159,9 +1141,34 @@
         "listconfig"
       ],
       "url": "https://github.com/hydra-ecosystem/omegaconf/issues/1475"
+    },
+    {
+      "number": 1482,
+      "title": "Untyped tuple construction loses explicitly wrapped runtime objects in 2.4.1rc3",
+      "category": "Enhancement",
+      "category_emoji": "✨",
+      "status": "done",
+      "status_emoji": "✅",
+      "prs": [
+        {
+          "number": 1483,
+          "url": "https://github.com/hydra-ecosystem/omegaconf/pull/1483"
+        }
+      ],
+      "created": "2026-12-03",
+      "updated": "2026-12-03",
+      "labels": [],
+      "url": "https://github.com/hydra-ecosystem/omegaconf/issues/1482"
     }
   ],
   "updates": [
+    {
+      "ts": "2026-12-03T13:53:08Z",
+      "kind": "closed",
+      "issue": 1482,
+      "issue_url": "https://github.com/hydra-ecosystem/omegaconf/issues/1482",
+      "title": "Untyped tuple construction loses explicitly wrapped runtime objects in 2.4.1rc3"
+    },
     {
       "ts": "2026-12-03T12:01:00Z",
       "kind": "pr",
@@ -2863,18 +2870,6 @@
       "issue_url": "https://github.com/omry/omegaconf/issues/1360",
       "title": "OmegaConf.merge fails when a typed null DictConfig is the merge root",
       "detail": "linked #1361"
-    },
-    {
-      "ts": "2026-08-07T20:26:40Z",
-      "kind": "status",
-      "issue": 1360,
-      "issue_url": "https://github.com/omry/omegaconf/issues/1360",
-      "title": "OmegaConf.merge fails when a typed null DictConfig is the merge root",
-      "detail": "not started → in progress",
-      "pr": {
-        "number": 1361,
-        "url": "https://github.com/omry/omegaconf/pull/1361"
-      }
     }
   ]
 }

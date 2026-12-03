@@ -27,9 +27,10 @@
     "1473": "2026-11-29",
     "1474": "2026-11-29",
     "1475": "2026-11-29",
+    "1482": "2026-12-03",
     "459": "2026-09-25"
   },
-  "generated_at": "2026-12-03T13:41:23Z",
+  "generated_at": "2026-12-03T13:53:08Z",
   "issues": {
     "1024": {
       "category": "Enhancement",
@@ -414,18 +415,6 @@
       "status": "not started",
       "title": "Track remaining native container features: list repetition, sequence ordering, reverse mapping iteration",
       "updated_at": "2026-11-28T16:43:46Z"
-    },
-    "1482": {
-      "category": "Enhancement",
-      "created_at": "2026-12-03T11:11:32Z",
-      "labels": [],
-      "pr_numbers": [
-        "1483"
-      ],
-      "state": "OPEN",
-      "status": "in progress",
-      "title": "Untyped tuple construction loses explicitly wrapped runtime objects in 2.4.1rc3",
-      "updated_at": "2026-12-03T12:08:03Z"
     },
     "537": {
       "category": "Refactor",
@@ -838,6 +827,18 @@
       "status": "done",
       "title": "Sequence access inconsistently accepts integer-like indices implementing __index__",
       "updated_at": "2026-11-29T07:11:04Z"
+    },
+    "1482": {
+      "category": "Enhancement",
+      "created_at": "2026-12-03T11:11:32Z",
+      "labels": [],
+      "pr_numbers": [
+        "1483"
+      ],
+      "state": "CLOSED",
+      "status": "done",
+      "title": "Untyped tuple construction loses explicitly wrapped runtime objects in 2.4.1rc3",
+      "updated_at": "2026-12-03T12:08:03Z"
     },
     "459": {
       "category": "Enhancement",
