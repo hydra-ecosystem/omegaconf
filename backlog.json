@@ -1,6 +1,6 @@
 {
-  "generated_on": "2026-12-02",
-  "generated_at": "2026-12-02T04:13:45Z",
+  "generated_on": "2026-12-03",
+  "generated_at": "2026-12-03T08:51:59Z",
   "repo": "hydra-ecosystem/omegaconf",
   "summary": {
     "open_total": 35,
@@ -51,7 +51,7 @@
       {
         "status": "community PR",
         "emoji": "🤝",
-        "count": 1
+        "count": 3
       },
       {
         "status": "blocked",
@@ -61,7 +61,7 @@
       {
         "status": "not started",
         "emoji": "⬜",
-        "count": 34
+        "count": 32
       },
       {
         "status": "done",
@@ -91,6 +91,48 @@
         "dictconfig"
       ],
       "url": "https://github.com/hydra-ecosystem/omegaconf/issues/1468"
+    },
+    {
+      "number": 1467,
+      "title": "Container equality and sequence search miss Python's identity semantics for NaN",
+      "category": "Bug",
+      "category_emoji": "🐛",
+      "status": "community PR",
+      "status_emoji": "🤝",
+      "prs": [
+        {
+          "number": 1481,
+          "url": "https://github.com/hydra-ecosystem/omegaconf/pull/1481"
+        }
+      ],
+      "created": "2026-11-28",
+      "updated": "2026-11-28",
+      "labels": [
+        "bug",
+        "low priority"
+      ],
+      "url": "https://github.com/hydra-ecosystem/omegaconf/issues/1467"
+    },
+    {
+      "number": 1469,
+      "title": "ListConfig extend and slice assignment reject valid general iterables",
+      "category": "Bug",
+      "category_emoji": "🐛",
+      "status": "community PR",
+      "status_emoji": "🤝",
+      "prs": [
+        {
+          "number": 1480,
+          "url": "https://github.com/hydra-ecosystem/omegaconf/pull/1480"
+        }
+      ],
+      "created": "2026-11-28",
+      "updated": "2026-11-28",
+      "labels": [
+        "bug",
+        "listconfig"
+      ],
+      "url": "https://github.com/hydra-ecosystem/omegaconf/issues/1469"
     },
     {
       "number": 91,
@@ -563,38 +605,6 @@
         "dependencies"
       ],
       "url": "https://github.com/hydra-ecosystem/omegaconf/issues/1466"
-    },
-    {
-      "number": 1467,
-      "title": "Container equality and sequence search miss Python's identity semantics for NaN",
-      "category": "Bug",
-      "category_emoji": "🐛",
-      "status": "not started",
-      "status_emoji": "⬜",
-      "prs": [],
-      "created": "2026-11-28",
-      "updated": "2026-11-28",
-      "labels": [
-        "bug",
-        "low priority"
-      ],
-      "url": "https://github.com/hydra-ecosystem/omegaconf/issues/1467"
-    },
-    {
-      "number": 1469,
-      "title": "ListConfig extend and slice assignment reject valid general iterables",
-      "category": "Bug",
-      "category_emoji": "🐛",
-      "status": "not started",
-      "status_emoji": "⬜",
-      "prs": [],
-      "created": "2026-11-28",
-      "updated": "2026-11-28",
-      "labels": [
-        "bug",
-        "listconfig"
-      ],
-      "url": "https://github.com/hydra-ecosystem/omegaconf/issues/1469"
     },
     {
       "number": 1470,
@@ -1134,6 +1144,46 @@
     }
   ],
   "updates": [
+    {
+      "ts": "2026-12-03T08:51:59Z",
+      "kind": "pr",
+      "issue": 1469,
+      "issue_url": "https://github.com/hydra-ecosystem/omegaconf/issues/1469",
+      "title": "ListConfig extend and slice assignment reject valid general iterables",
+      "detail": "linked #1480"
+    },
+    {
+      "ts": "2026-12-03T08:51:59Z",
+      "kind": "pr",
+      "issue": 1467,
+      "issue_url": "https://github.com/hydra-ecosystem/omegaconf/issues/1467",
+      "title": "Container equality and sequence search miss Python's identity semantics for NaN",
+      "detail": "linked #1481"
+    },
+    {
+      "ts": "2026-12-03T08:51:59Z",
+      "kind": "status",
+      "issue": 1469,
+      "issue_url": "https://github.com/hydra-ecosystem/omegaconf/issues/1469",
+      "title": "ListConfig extend and slice assignment reject valid general iterables",
+      "detail": "not started → community PR",
+      "pr": {
+        "number": 1480,
+        "url": "https://github.com/hydra-ecosystem/omegaconf/pull/1480"
+      }
+    },
+    {
+      "ts": "2026-12-03T08:51:59Z",
+      "kind": "status",
+      "issue": 1467,
+      "issue_url": "https://github.com/hydra-ecosystem/omegaconf/issues/1467",
+      "title": "Container equality and sequence search miss Python's identity semantics for NaN",
+      "detail": "not started → community PR",
+      "pr": {
+        "number": 1481,
+        "url": "https://github.com/hydra-ecosystem/omegaconf/pull/1481"
+      }
+    },
     {
       "ts": "2026-11-30T20:05:45Z",
       "kind": "pr",
@@ -2802,45 +2852,6 @@
       "issue_url": "https://github.com/omry/omegaconf/issues/1333",
       "title": "Consider making OmegaConf configs unhashable",
       "detail": "linked #1359"
-    },
-    {
-      "ts": "2026-08-07T07:58:44Z",
-      "kind": "closed",
-      "issue": 651,
-      "issue_url": "https://github.com/omry/omegaconf/issues/651",
-      "title": "Interpolations can't refer to non-string keys"
-    },
-    {
-      "ts": "2026-08-07T07:58:44Z",
-      "kind": "status",
-      "issue": 1333,
-      "issue_url": "https://github.com/omry/omegaconf/issues/1333",
-      "title": "Consider making OmegaConf configs unhashable",
-      "detail": "not started → in progress",
-      "pr": {
-        "number": 1359,
-        "url": "https://github.com/omry/omegaconf/pull/1359"
-      }
-    },
-    {
-      "ts": "2026-08-06T05:47:30Z",
-      "kind": "pr",
-      "issue": 651,
-      "issue_url": "https://github.com/omry/omegaconf/issues/651",
-      "title": "Interpolations can't refer to non-string keys",
-      "detail": "linked #1358"
-    },
-    {
-      "ts": "2026-08-06T05:47:30Z",
-      "kind": "status",
-      "issue": 651,
-      "issue_url": "https://github.com/omry/omegaconf/issues/651",
-      "title": "Interpolations can't refer to non-string keys",
-      "detail": "not started → in progress",
-      "pr": {
-        "number": 1358,
-        "url": "https://github.com/omry/omegaconf/pull/1358"
-      }
     }
   ]
 }

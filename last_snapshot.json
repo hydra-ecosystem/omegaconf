@@ -29,7 +29,7 @@
     "1475": "2026-11-29",
     "459": "2026-09-25"
   },
-  "generated_at": "2026-12-02T04:13:45Z",
+  "generated_at": "2026-12-03T08:51:59Z",
   "issues": {
     "1024": {
       "category": "Enhancement",
@@ -365,9 +365,11 @@
         "bug",
         "low priority"
       ],
-      "pr_numbers": [],
+      "pr_numbers": [
+        "1481"
+      ],
       "state": "OPEN",
-      "status": "not started",
+      "status": "community PR",
       "title": "Container equality and sequence search miss Python's identity semantics for NaN",
       "updated_at": "2026-11-28T16:42:37Z"
     },
@@ -393,9 +395,11 @@
         "bug",
         "listconfig"
       ],
-      "pr_numbers": [],
+      "pr_numbers": [
+        "1480"
+      ],
       "state": "OPEN",
-      "status": "not started",
+      "status": "community PR",
       "title": "ListConfig extend and slice assignment reject valid general iterables",
       "updated_at": "2026-11-28T16:43:30Z"
     },
