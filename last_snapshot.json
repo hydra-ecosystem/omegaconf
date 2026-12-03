@@ -29,7 +29,7 @@
     "1475": "2026-11-29",
     "459": "2026-09-25"
   },
-  "generated_at": "2026-12-03T08:51:59Z",
+  "generated_at": "2026-12-03T11:12:52Z",
   "issues": {
     "1024": {
       "category": "Enhancement",
@@ -414,6 +414,16 @@
       "status": "not started",
       "title": "Track remaining native container features: list repetition, sequence ordering, reverse mapping iteration",
       "updated_at": "2026-11-28T16:43:46Z"
+    },
+    "1482": {
+      "category": "Enhancement",
+      "created_at": "2026-12-03T11:11:32Z",
+      "labels": [],
+      "pr_numbers": [],
+      "state": "OPEN",
+      "status": "not started",
+      "title": "Untyped tuple construction loses explicitly wrapped runtime objects in 2.4.1rc3",
+      "updated_at": "2026-12-03T11:11:32Z"
     },
     "537": {
       "category": "Refactor",
