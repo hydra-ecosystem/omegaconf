@@ -83,6 +83,12 @@ When submitting a PR please ensure that it includes:
   with one of these extensions: `.feature`, `.bugfix`, `.api_change`, `.docs`,
   `.misc` (for example, `news/1234.bugfix`).
 
+Keep fragments concise and match the style of existing [NEWS.md](NEWS.md)
+entries. Describe behavior that users observe. For bug fixes, state what went
+wrong and when it happened, for example: "Fix `ListConfig.extend(self)` looping
+indefinitely." Leave implementation details and test descriptions in the PR
+description.
+
 Developer-only tooling, repository maintenance, and CI-only changes do not need
 a news fragment unless they affect the shipped product experience.
 

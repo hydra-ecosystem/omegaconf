@@ -1,5 +1,5 @@
 import copy
-from dataclasses import dataclass, field, make_dataclass
+from dataclasses import InitVar, dataclass, field, make_dataclass
 from enum import Enum
 from typing import Any, Literal
 
@@ -8,6 +8,7 @@ import pytest
 
 from omegaconf import (
     MISSING,
+    AnyNode,
     DictConfig,
     ListConfig,
     Node,
@@ -50,6 +51,54 @@ class FrozenAttrChild:
 
 class TupleKey(Enum):
     A = 1
+
+
+@pytest.mark.parametrize("payload", [Child(count=5), AttrChild(count=5)])
+def test_untyped_tuple_preserves_explicit_runtime_objects(payload: Any) -> None:
+    source = AnyNode(payload, key="source", flags={"allow_objects": True})
+
+    cfg = OmegaConf.create((source,), flags={"allow_objects": True})
+
+    assert cfg[0] is payload
+    node = cfg._get_node(0)
+    assert isinstance(node, AnyNode)
+    assert node is not source
+    assert node._metadata.flags == source._metadata.flags
+    assert source._get_parent() is None
+    assert source._key() == "source"
+
+
+def test_tuple_any_preserves_runtime_object_with_required_initvar() -> None:
+    @dataclass
+    class RuntimeValue:
+        token: InitVar[str]
+        value: int = 10
+
+    payload = RuntimeValue("secret")
+    source = AnyNode(payload, flags={"allow_objects": True})
+
+    cfg = OmegaConf.typed_tuple((source,), tuple[Any])
+
+    assert cfg[0] is payload
+    result = OmegaConf.to_object(cfg)
+    assert isinstance(result, tuple)
+    assert result[0] is payload
+
+
+@pytest.mark.parametrize("value", ["5", "bad"])
+def test_typed_tuple_validates_explicitly_wrapped_list(value: str) -> None:
+    source = AnyNode([value], flags={"allow_objects": True})
+
+    if value == "bad":
+        with pytest.raises(ValidationError):
+            OmegaConf.typed_tuple((source,), tuple[list[int]])
+    else:
+        cfg = OmegaConf.typed_tuple((source,), tuple[list[int]])
+        assert isinstance(cfg[0], ListConfig)
+        assert OmegaConf.to_object(cfg) == ([5],)
+
+    assert source._value() == [value]
+    assert source._get_parent() is None
 
 
 def nested(shape: str, annotation: Any, value: Any) -> tuple[Any, Any]:
