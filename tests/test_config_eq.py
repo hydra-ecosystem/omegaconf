@@ -168,6 +168,55 @@ def test_config_eq_mismatch_types() -> None:
     assert c1 != c2
 
 
+def test_nan_identity_equality() -> None:
+    # Like native containers, a config holding NaN compares equal to itself
+    # and sequence search finds the identical stored value, while distinct
+    # NaN objects still compare unequal.
+    nan = float("nan")
+    for cfg in (
+        OmegaConf.create([nan]),
+        OmegaConf.create((nan,)),
+        OmegaConf.create({"v": nan}),
+    ):
+        assert cfg == cfg
+        assert not cfg != cfg
+
+    # Two configs holding the identical NaN object are equal.
+    assert OmegaConf.create([nan]) == OmegaConf.create([nan])
+    assert OmegaConf.create({"v": nan}) == {"v": nan}
+    assert OmegaConf.create((nan,)) == (nan,)
+
+    # Distinct NaN objects stay unequal.
+    assert OmegaConf.create([nan]) != OmegaConf.create([float("nan")])
+    assert OmegaConf.create({"v": nan}) != OmegaConf.create({"v": float("nan")})
+    assert OmegaConf.create((nan,)) != (float("nan"),)
+
+
+def test_config_eq_resolves_nested_interpolations(restore_resolvers: Any) -> None:
+    # Comparing a config with itself must resolve interpolations inside
+    # nested containers instead of accepting them by identity: the
+    # identity shortcut applies to plain values only (e.g. NaN).
+    calls = 0
+
+    def tick() -> int:
+        nonlocal calls
+        calls += 1
+        return calls
+
+    OmegaConf.register_resolver("tick", tick, use_cache=False)
+
+    cfg = OmegaConf.create({"a": {"x": "${tick:}"}})
+    assert cfg != cfg
+    assert calls == 2
+
+    # The same holds for sequence search and tuple equality.
+    lst = OmegaConf.create([{"x": "${tick:}"}])
+    assert lst.count(lst[0]) == 0
+    assert lst[0] not in lst
+    tup = OmegaConf.create(({"x": "${tick:}"},))
+    assert tup != tup
+
+
 def test_dict_not_eq_with_another_class() -> None:
     assert OmegaConf.create({}) != "string"
     assert OmegaConf.create([]) != "string"

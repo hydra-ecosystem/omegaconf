@@ -1205,6 +1205,19 @@ def _get_value(value: Any) -> Any:
     return value
 
 
+def _is_identical_value(v1: Any, v2: Any) -> bool:
+    """Whether v1 and v2 are the identical stored value.
+
+    Like native containers, the identical stored value is equal to itself
+    even when value equality fails (e.g. NaN). Containers are excluded:
+    they compare by content, which resolves any interpolations inside
+    them, so an identical container must not short-circuit the comparison.
+    """
+    from .base import Container
+
+    return v1 is v2 and not isinstance(v1, Container)
+
+
 def get_type_hint(obj: Any, key: Any = None) -> type[Any] | None:
     from omegaconf import Container, Node
 

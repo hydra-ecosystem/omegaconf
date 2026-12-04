@@ -245,6 +245,23 @@ def test_get_count_contains_and_missing_index() -> None:
         cfg.index(3)
 
 
+def test_nan_sequence_search() -> None:
+    nan = float("nan")
+    cfg = TupleConfig([1.0, nan, 2.0], ref_type=Tuple[float, ...])
+
+    assert cfg.count(cfg[1]) == 1
+    assert cfg[1] in cfg
+    assert cfg.index(cfg[1]) == 1
+    assert cfg == cfg
+    assert cfg == (1.0, nan, 2.0)
+    # A distinct NaN object is not found and does not compare equal.
+    assert cfg.count(float("nan")) == 0
+    assert float("nan") not in cfg
+    assert cfg != (1.0, float("nan"), 2.0)
+    with raises(ConfigValueError, match="Item not found"):
+        cfg.index(float("nan"))
+
+
 def test_interpolating_tupleconfig_is_not_equal_to_empty_tuple() -> None:
     cfg = TupleConfig("${value}", ref_type=Tuple[int])
 

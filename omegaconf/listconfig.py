@@ -17,6 +17,7 @@ from ._conversion_warnings import (
 from ._utils import (
     ValueKind,
     _get_value,
+    _is_identical_value,
     _is_missing_literal,
     _is_none,
     _resolve_optional,
@@ -386,7 +387,7 @@ class ListConfig(BaseContainer, MutableSequence[Any]):
         found_idx = -1
         for idx in range(start, end):
             item = self[idx]
-            if x == item:
+            if _is_identical_value(x, item) or x == item:
                 found_idx = idx
                 break
         if found_idx != -1:
@@ -402,7 +403,7 @@ class ListConfig(BaseContainer, MutableSequence[Any]):
     def count(self, x: Any) -> int:
         c = 0
         for item in self:
-            if item == x:
+            if _is_identical_value(item, x) or item == x:
                 c = c + 1
         return c
 
@@ -630,7 +631,7 @@ class ListConfig(BaseContainer, MutableSequence[Any]):
         lst = self.__dict__["_content"]
         for x in lst:
             x = x._dereference_node()
-            if x == item:
+            if _is_identical_value(_get_value(x), item) or x == item:
                 return True
         return False
 
