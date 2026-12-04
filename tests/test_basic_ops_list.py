@@ -3,7 +3,7 @@ import re
 from contextlib import AbstractContextManager, nullcontext
 from pathlib import Path
 from textwrap import dedent
-from typing import Any, Callable, List, MutableSequence, Optional, Union
+from typing import Any, Callable, Iterator, List, MutableSequence, Optional, Union
 
 from pytest import MonkeyPatch, mark, param, raises
 
@@ -813,17 +813,66 @@ def test_assignment_normalizes_index_before_error() -> None:
     assert index.calls == 1
 
 
+class _UnsizedIterable:
+    def __init__(self, values: tuple[Any, ...]) -> None:
+        self._values = values
+
+    def __iter__(self) -> Iterator[Any]:
+        return iter(self._values)
+
+
+@mark.parametrize("inplace", [False, True], ids=["extend", "iadd"])
+@mark.parametrize(
+    "make_values, expected",
+    [
+        param(lambda: range(2, 4), [1, 2, 3], id="range"),
+        param(lambda: (x for x in [2, 3]), [1, 2, 3], id="generator"),
+        param(lambda: {"a": 1, "b": 2}, [1, "a", "b"], id="dict_keys"),
+        param(lambda: _UnsizedIterable((2, 3)), [1, 2, 3], id="unsized_iterable"),
+    ],
+)
+def test_extend_general_iterables(
+    inplace: bool, make_values: Callable[[], Any], expected: List[Any]
+) -> None:
+    lst = OmegaConf.create([1])
+    values = make_values()
+    if inplace:
+        lst += values
+    else:
+        lst.extend(values)
+    assert lst == expected
+    validate_list_keys(lst)
+
+
+def test_extend_general_iterable_validation_and_flags() -> None:
+    typed = ListConfig(content=[1], element_type=int)
+    typed.extend(x for x in [2, 3])
+    assert typed == [1, 2, 3]
+    validate_list_keys(typed)
+    with raises(ValidationError):
+        typed.extend(x for x in ["bad"])
+    assert typed == [1, 2, 3]
+
+    plain = OmegaConf.create([1])
+    obj = object()
+    with raises(UnsupportedValueType):
+        plain.extend(x for x in [obj])
+    with flag_override(plain, "allow_objects", True):
+        plain.extend(x for x in [obj])
+    assert plain == [1, obj]
+
+    ro = OmegaConf.create([1])
+    OmegaConf.set_readonly(ro, True)
+    with raises(ReadonlyConfigError):
+        ro.extend(x for x in [2])
+    assert ro == [1]
+
+
 def test_extend_rejects_unsupported_input_type() -> None:
     lst = OmegaConf.create([1, 2, 3])
     value: Any = 123
 
-    with raises(
-        TypeError,
-        match=re.escape(
-            "ListConfig.extend() expected a list, tuple, ListConfig, "
-            "or TupleConfig, got int"
-        ),
-    ):
+    with raises(TypeError, match=re.escape("'int' object is not iterable")):
         lst.extend(value)
 
 
@@ -1076,6 +1125,15 @@ def test_deep_radd() -> None:
     assert lst == [10, 20, 1, 2, "xx"]
 
 
+@mark.parametrize("other", [range(2, 4), "ab"], ids=["range", "str"])
+def test_add_rejects_non_sequence(other: Any) -> None:
+    cfg = OmegaConf.create([1])
+    with raises(TypeError):
+        _ = cfg + other
+    with raises(TypeError):
+        _ = other + cfg
+
+
 def test_set_with_invalid_key() -> None:
     cfg = OmegaConf.create([1, 2, 3])
     with raises(KeyValidationError):
@@ -1305,6 +1363,149 @@ def test_setitem_slice(
         with expected:
             cfg[idx] = value
         assert cfg == orig_cfg
+
+
+@mark.parametrize(
+    "src, idx, make_value, expected",
+    [
+        param(
+            [0, 1, 2],
+            slice(1, 2),
+            lambda: (x for x in [7, 8]),
+            [0, 7, 8, 2],
+            id="contiguous-generator",
+        ),
+        param(
+            [0, 1, 2],
+            slice(1, 2),
+            lambda: range(7, 9),
+            [0, 7, 8, 2],
+            id="contiguous-range",
+        ),
+        param(
+            [0, 1, 2, 3],
+            slice(1, 3),
+            lambda: (x for x in [9]),
+            [0, 9, 3],
+            id="shrink-generator",
+        ),
+        param(
+            [0, 1, 2, 3],
+            slice(None, None, 2),
+            lambda: (x for x in [10, 20]),
+            [10, 1, 20, 3],
+            id="extended-generator",
+        ),
+        param(
+            [0, 1, 2],
+            slice(None, None, -1),
+            lambda: (x for x in [30, 20, 10]),
+            [10, 20, 30],
+            id="extended-reverse-generator",
+        ),
+        param(
+            [0, 1, 2],
+            slice(1, 2),
+            lambda: _UnsizedIterable((7, 8)),
+            [0, 7, 8, 2],
+            id="unsized-iterable",
+        ),
+    ],
+)
+def test_setitem_slice_general_iterables(
+    src: List[Any],
+    idx: slice,
+    make_value: Callable[[], Any],
+    expected: List[Any],
+) -> None:
+    native = list(src)
+    native[idx] = make_value()
+    assert native == expected
+
+    cfg = OmegaConf.create(src)
+    cfg[idx] = make_value()
+    assert cfg == expected
+    validate_list_keys(cfg)
+
+
+@mark.parametrize(
+    "make_value",
+    [
+        param(lambda: (x for x in [10]), id="too-short"),
+        param(lambda: (x for x in [10, 20, 30]), id="too-long"),
+    ],
+)
+def test_setitem_extended_slice_generator_length_mismatch(
+    make_value: Callable[[], Any],
+) -> None:
+    cfg = OmegaConf.create([0, 1, 2, 3])
+    with raises(ValueError, match="attempt to assign sequence of size"):
+        cfg[::2] = make_value()
+    assert cfg == [0, 1, 2, 3]
+
+
+def test_setitem_slice_self_referential_generator() -> None:
+    native = [0, 1, 2]
+    native[1:2] = (x * 10 for x in native)
+    cfg = OmegaConf.create([0, 1, 2])
+    cfg[1:2] = (x * 10 for x in cfg)
+    assert cfg == native
+
+
+def test_setitem_slice_generator_shortening_target() -> None:
+    def _clear_and_yield(seq: Any) -> Any:
+        seq.clear()
+        yield 9
+
+    native = [0, 1, 2]
+    native[1:2] = _clear_and_yield(native)
+    cfg = OmegaConf.create([0, 1, 2])
+    cfg[1:2] = _clear_and_yield(cfg)
+    assert cfg == native
+
+    def _pop_and_yield(seq: Any) -> Any:
+        seq.pop()
+        seq.pop()
+        yield 99
+
+    native2 = [0, 1, 2, 3]
+    native2[3:4] = _pop_and_yield(native2)
+    cfg2 = OmegaConf.create([0, 1, 2, 3])
+    cfg2[3:4] = _pop_and_yield(cfg2)
+    assert cfg2 == native2
+
+
+def test_setitem_slice_zero_step_does_not_consume_generator() -> None:
+    cfg = OmegaConf.create([0, 1, 2])
+    gen = (x for x in [9])
+    with raises(ValueError, match="slice step cannot be zero"):
+        cfg[::0] = gen
+    assert list(gen) == [9]
+
+
+def test_setitem_slice_iterable_validation_and_flags() -> None:
+    typed = ListConfig(content=[0, 1, 2], element_type=int)
+    typed[1:2] = (x for x in [7, 8])
+    assert typed == [0, 7, 8, 2]
+    validate_list_keys(typed)
+    with raises(ValidationError):
+        typed[1:2] = (x for x in [9, "bad"])
+    assert typed == [0, 7, 8, 2]
+
+    plain = OmegaConf.create([0, 1, 2])
+    obj = object()
+    with raises(UnsupportedValueType):
+        plain[1:2] = (x for x in [obj])
+    assert plain == [0, 1, 2]
+    with flag_override(plain, "allow_objects", True):
+        plain[1:2] = (x for x in [obj])
+    assert plain == [0, obj, 2]
+
+    ro = OmegaConf.create([0, 1, 2])
+    OmegaConf.set_readonly(ro, True)
+    with raises(ReadonlyConfigError):
+        ro[1:2] = (x for x in [7, 8])
+    assert ro == [0, 1, 2]
 
 
 @mark.parametrize(
