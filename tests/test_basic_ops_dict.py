@@ -682,6 +682,76 @@ def test_dict_pop_error(cfg: Dict[Any, Any], key: Any, expectation: Any) -> None
 
 
 @mark.parametrize(
+    "src, expected",
+    [
+        param({"a": 1, "b": 2, "c": 3}, [("c", 3), ("b", 2), ("a", 1)], id="str_keys"),
+        param({1: "a", 2: "b"}, [(2, "b"), (1, "a")], id="int_keys"),
+        param(
+            {Enum1.FOO: 1, Enum1.BAR: 2},
+            [(Enum1.BAR, 2), (Enum1.FOO, 1)],
+            id="enum_keys",
+        ),
+        param({"a": 1, "b": {"x": 2}}, [("b", {"x": 2}), ("a", 1)], id="nested"),
+    ],
+)
+def test_dict_popitem(src: Dict[Any, Any], expected: List[Any]) -> None:
+    cfg = OmegaConf.create(src)
+    popped = []
+    while cfg:
+        popped.append(cfg.popitem())
+    assert popped == expected
+    with raises(ConfigKeyError, match=r"popitem\(\): dictionary is empty"):
+        cfg.popitem()
+
+
+def test_dict_popitem_reinsertion_order() -> None:
+    cfg = OmegaConf.create({"a": 1, "b": 2})
+    assert cfg.pop("a") == 1
+    cfg["a"] = 3
+    assert cfg.popitem() == ("a", 3)
+    assert cfg.popitem() == ("b", 2)
+    assert cfg == {}
+
+
+def test_dict_popitem_interpolations_and_missing() -> None:
+    cfg = OmegaConf.create({"a": 1, "b": "${a}"})
+    assert cfg.popitem() == ("b", 1)
+    assert cfg == {"a": 1}
+
+    cfg_missing = OmegaConf.create({"a": 1, "b": MISSING})
+    with raises(MissingMandatoryValue):
+        cfg_missing.popitem()
+    assert cfg_missing == {"a": 1, "b": MISSING}
+
+    cfg_unresolved = OmegaConf.create({"a": 1, "b": "${absent}"})
+    with raises(InterpolationKeyError):
+        cfg_unresolved.popitem()
+    assert cfg_unresolved == {"a": 1, "b": "${absent}"}
+
+
+def test_dict_popitem_struct_and_structured() -> None:
+    cfg = OmegaConf.create({"a": 1, "b": 2})
+    OmegaConf.set_struct(cfg, True)
+    with raises(ConfigTypeError):
+        cfg.popitem()
+    assert cfg == {"a": 1, "b": 2}
+
+    empty_struct = OmegaConf.create({})
+    OmegaConf.set_struct(empty_struct, True)
+    with raises(ConfigTypeError):
+        empty_struct.popitem()
+
+    user = OmegaConf.structured(User(name="Bond", age=7))
+    with raises(ConfigTypeError):
+        user.popitem()
+    assert user == {"name": "Bond", "age": 7}
+
+    with open_dict(user):
+        assert user.popitem() == ("age", 7)
+    assert user == {"name": "Bond"}
+
+
+@mark.parametrize(
     "conf,key,expected",
     [
         # str key type

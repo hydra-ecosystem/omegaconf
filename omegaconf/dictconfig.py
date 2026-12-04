@@ -581,16 +581,19 @@ class DictConfig(BaseContainer, MutableMapping[Any, Any]):
             raise MissingMandatoryValue("Missing mandatory value: $KEY")
         return value
 
+    def _validate_pop(self) -> None:
+        if self._get_flag("readonly"):
+            raise ReadonlyConfigError("Cannot pop from read-only node")
+        if self._get_flag("struct"):
+            raise ConfigTypeError("DictConfig in struct mode does not support pop")
+        if self._is_typed() and self._get_node_flag("struct") is not False:
+            raise ConfigTypeError(
+                f"{type_str(self._metadata.object_type)} (DictConfig) does not support pop"
+            )
+
     def pop(self, key: DictKeyType, default: Any = _DEFAULT_MARKER_) -> Any:
         try:
-            if self._get_flag("readonly"):
-                raise ReadonlyConfigError("Cannot pop from read-only node")
-            if self._get_flag("struct"):
-                raise ConfigTypeError("DictConfig in struct mode does not support pop")
-            if self._is_typed() and self._get_node_flag("struct") is not False:
-                raise ConfigTypeError(
-                    f"{type_str(self._metadata.object_type)} (DictConfig) does not support pop"
-                )
+            self._validate_pop()
             key = self._validate_and_normalize_key(key)
             node = self._get_child(key=key, validate_access=False)
             if node is not None:
@@ -614,6 +617,17 @@ class DictConfig(BaseContainer, MutableMapping[Any, Any]):
                         raise ConfigKeyError(f"Key not found: '{key!s}'")
         except Exception as e:
             self._format_and_raise(key=key, value=None, cause=e)
+
+    def popitem(self) -> tuple[DictKeyType, Any]:
+        try:
+            key = next(reversed(self.keys()))
+        except StopIteration:
+            try:
+                self._validate_pop()
+                raise ConfigKeyError("popitem(): dictionary is empty")
+            except Exception as e:
+                self._format_and_raise(key=None, value=None, cause=e)
+        return key, self.pop(key)
 
     def keys(self) -> KeysView[DictKeyType]:
         if self._is_missing() or self._is_interpolation() or self._is_none():
