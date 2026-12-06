@@ -30,7 +30,7 @@
     "1482": "2026-12-03",
     "459": "2026-09-25"
   },
-  "generated_at": "2026-12-05T16:14:53Z",
+  "generated_at": "2026-12-06T16:15:56Z",
   "issues": {
     "1024": {
       "category": "Enhancement",
@@ -414,7 +414,7 @@
       "state": "OPEN",
       "status": "not started",
       "title": "Track remaining native container features: list repetition, sequence ordering, reverse mapping iteration",
-      "updated_at": "2026-11-28T16:43:46Z"
+      "updated_at": "2026-12-06T08:34:45Z"
     },
     "537": {
       "category": "Refactor",
