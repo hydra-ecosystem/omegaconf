@@ -30,7 +30,7 @@
     "1482": "2026-12-03",
     "459": "2026-09-25"
   },
-  "generated_at": "2026-12-07T20:40:01Z",
+  "generated_at": "2026-12-08T19:25:49Z",
   "issues": {
     "1024": {
       "category": "Enhancement",
@@ -288,7 +288,7 @@
       "state": "OPEN",
       "status": "not started",
       "title": "Consider promoting private schema validation to a public API",
-      "updated_at": "2026-10-14T20:25:54Z"
+      "updated_at": "2026-12-08T10:32:49Z"
     },
     "144": {
       "category": "Enhancement",
@@ -313,7 +313,7 @@
       "state": "OPEN",
       "status": "not started",
       "title": "Support tuple literals in OmegaConf.from_dotlist()",
-      "updated_at": "2026-11-28T15:18:48Z"
+      "updated_at": "2026-12-08T10:32:52Z"
     },
     "1447": {
       "category": "Enhancement",
@@ -323,7 +323,7 @@
       "state": "OPEN",
       "status": "not started",
       "title": "Preserve owning-field semantics when merging updates",
-      "updated_at": "2026-10-29T08:17:11Z"
+      "updated_at": "2026-12-08T10:32:54Z"
     },
     "1462": {
       "category": "Enhancement",
@@ -357,7 +357,7 @@
       "state": "OPEN",
       "status": "not started",
       "title": "Migrate ANTLR parsing to Lark (future major release)",
-      "updated_at": "2026-12-05T14:46:46Z"
+      "updated_at": "2026-12-08T10:32:56Z"
     },
     "1467": {
       "category": "Bug",
@@ -366,13 +366,11 @@
         "bug",
         "low priority"
       ],
-      "pr_numbers": [
-        "1481"
-      ],
+      "pr_numbers": [],
       "state": "OPEN",
-      "status": "community PR",
+      "status": "not started",
       "title": "Container equality and sequence search miss Python's identity semantics for NaN",
-      "updated_at": "2026-11-28T16:42:37Z"
+      "updated_at": "2026-12-08T10:32:59Z"
     },
     "1468": {
       "category": "Bug",
@@ -381,13 +379,11 @@
         "bug",
         "dictconfig"
       ],
-      "pr_numbers": [
-        "1479"
-      ],
+      "pr_numbers": [],
       "state": "OPEN",
-      "status": "community PR",
+      "status": "not started",
       "title": "DictConfig.popitem removes the first entry instead of dict's last-in-first-out order",
-      "updated_at": "2026-11-28T16:42:55Z"
+      "updated_at": "2026-12-08T10:33:01Z"
     },
     "1469": {
       "category": "Bug",
@@ -396,13 +392,11 @@
         "bug",
         "listconfig"
       ],
-      "pr_numbers": [
-        "1480"
-      ],
+      "pr_numbers": [],
       "state": "OPEN",
-      "status": "community PR",
+      "status": "not started",
       "title": "ListConfig extend and slice assignment reject valid general iterables",
-      "updated_at": "2026-11-28T16:43:30Z"
+      "updated_at": "2026-12-08T10:33:03Z"
     },
     "1470": {
       "category": "Enhancement",
@@ -414,7 +408,7 @@
       "state": "OPEN",
       "status": "not started",
       "title": "Track remaining native container features: list repetition, sequence ordering, reverse mapping iteration",
-      "updated_at": "2026-12-06T08:34:45Z"
+      "updated_at": "2026-12-08T10:33:05Z"
     },
     "537": {
       "category": "Refactor",

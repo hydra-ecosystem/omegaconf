@@ -1,6 +1,6 @@
 {
-  "generated_on": "2026-12-07",
-  "generated_at": "2026-12-07T20:40:01Z",
+  "generated_on": "2026-12-08",
+  "generated_at": "2026-12-08T19:25:49Z",
   "repo": "hydra-ecosystem/omegaconf",
   "summary": {
     "open_total": 35,
@@ -51,7 +51,7 @@
       {
         "status": "community PR",
         "emoji": "🤝",
-        "count": 3
+        "count": 0
       },
       {
         "status": "blocked",
@@ -61,7 +61,7 @@
       {
         "status": "not started",
         "emoji": "⬜",
-        "count": 32
+        "count": 35
       },
       {
         "status": "done",
@@ -71,69 +71,6 @@
     ]
   },
   "issues": [
-    {
-      "number": 1467,
-      "title": "Container equality and sequence search miss Python's identity semantics for NaN",
-      "category": "Bug",
-      "category_emoji": "🐛",
-      "status": "community PR",
-      "status_emoji": "🤝",
-      "prs": [
-        {
-          "number": 1481,
-          "url": "https://github.com/hydra-ecosystem/omegaconf/pull/1481"
-        }
-      ],
-      "created": "2026-11-28",
-      "updated": "2026-11-28",
-      "labels": [
-        "bug",
-        "low priority"
-      ],
-      "url": "https://github.com/hydra-ecosystem/omegaconf/issues/1467"
-    },
-    {
-      "number": 1468,
-      "title": "DictConfig.popitem removes the first entry instead of dict's last-in-first-out order",
-      "category": "Bug",
-      "category_emoji": "🐛",
-      "status": "community PR",
-      "status_emoji": "🤝",
-      "prs": [
-        {
-          "number": 1479,
-          "url": "https://github.com/hydra-ecosystem/omegaconf/pull/1479"
-        }
-      ],
-      "created": "2026-11-28",
-      "updated": "2026-11-28",
-      "labels": [
-        "bug",
-        "dictconfig"
-      ],
-      "url": "https://github.com/hydra-ecosystem/omegaconf/issues/1468"
-    },
-    {
-      "number": 1469,
-      "title": "ListConfig extend and slice assignment reject valid general iterables",
-      "category": "Bug",
-      "category_emoji": "🐛",
-      "status": "community PR",
-      "status_emoji": "🤝",
-      "prs": [
-        {
-          "number": 1480,
-          "url": "https://github.com/hydra-ecosystem/omegaconf/pull/1480"
-        }
-      ],
-      "created": "2026-11-28",
-      "updated": "2026-11-28",
-      "labels": [
-        "bug",
-        "listconfig"
-      ],
-      "url": "https://github.com/hydra-ecosystem/omegaconf/issues/1469"
-    },
     {
       "number": 91,
       "title": "Consider supporting basic operators in interpolations of numbers",
@@ -529,7 +466,7 @@
       "status_emoji": "⬜",
       "prs": [],
       "created": "2026-10-12",
-      "updated": "2026-10-14",
+      "updated": "2026-12-08",
       "labels": [
         "enhancement"
       ],
@@ -544,7 +481,7 @@
       "status_emoji": "⬜",
       "prs": [],
       "created": "2026-10-27",
-      "updated": "2026-11-28",
+      "updated": "2026-12-08",
       "labels": [
         "enhancement"
       ],
@@ -559,7 +496,7 @@
       "status_emoji": "⬜",
       "prs": [],
       "created": "2026-10-29",
-      "updated": "2026-10-29",
+      "updated": "2026-12-08",
       "labels": [],
       "url": "https://github.com/hydra-ecosystem/omegaconf/issues/1447"
     },
@@ -598,7 +535,7 @@
       "status_emoji": "⬜",
       "prs": [],
       "created": "2026-11-28",
-      "updated": "2026-12-05",
+      "updated": "2026-12-08",
       "labels": [
         "enhancement",
         "antlr",
@@ -615,11 +552,59 @@
       "status_emoji": "⬜",
       "prs": [],
       "created": "2026-11-28",
-      "updated": "2026-12-06",
+      "updated": "2026-12-08",
       "labels": [
         "enhancement"
       ],
       "url": "https://github.com/hydra-ecosystem/omegaconf/issues/1470"
+    },
+    {
+      "number": 1467,
+      "title": "Container equality and sequence search miss Python's identity semantics for NaN",
+      "category": "Bug",
+      "category_emoji": "🐛",
+      "status": "not started",
+      "status_emoji": "⬜",
+      "prs": [],
+      "created": "2026-11-28",
+      "updated": "2026-12-08",
+      "labels": [
+        "bug",
+        "low priority"
+      ],
+      "url": "https://github.com/hydra-ecosystem/omegaconf/issues/1467"
+    },
+    {
+      "number": 1468,
+      "title": "DictConfig.popitem removes the first entry instead of dict's last-in-first-out order",
+      "category": "Bug",
+      "category_emoji": "🐛",
+      "status": "not started",
+      "status_emoji": "⬜",
+      "prs": [],
+      "created": "2026-11-28",
+      "updated": "2026-12-08",
+      "labels": [
+        "bug",
+        "dictconfig"
+      ],
+      "url": "https://github.com/hydra-ecosystem/omegaconf/issues/1468"
+    },
+    {
+      "number": 1469,
+      "title": "ListConfig extend and slice assignment reject valid general iterables",
+      "category": "Bug",
+      "category_emoji": "🐛",
+      "status": "not started",
+      "status_emoji": "⬜",
+      "prs": [],
+      "created": "2026-11-28",
+      "updated": "2026-12-08",
+      "labels": [
+        "bug",
+        "listconfig"
+      ],
+      "url": "https://github.com/hydra-ecosystem/omegaconf/issues/1469"
     },
     {
       "number": 459,
@@ -1162,6 +1147,54 @@
     }
   ],
   "updates": [
+    {
+      "ts": "2026-12-08T19:25:49Z",
+      "kind": "pr",
+      "issue": 1469,
+      "issue_url": "https://github.com/hydra-ecosystem/omegaconf/issues/1469",
+      "title": "ListConfig extend and slice assignment reject valid general iterables",
+      "detail": "unlinked #1480"
+    },
+    {
+      "ts": "2026-12-08T19:25:49Z",
+      "kind": "pr",
+      "issue": 1468,
+      "issue_url": "https://github.com/hydra-ecosystem/omegaconf/issues/1468",
+      "title": "DictConfig.popitem removes the first entry instead of dict's last-in-first-out order",
+      "detail": "unlinked #1479"
+    },
+    {
+      "ts": "2026-12-08T19:25:49Z",
+      "kind": "pr",
+      "issue": 1467,
+      "issue_url": "https://github.com/hydra-ecosystem/omegaconf/issues/1467",
+      "title": "Container equality and sequence search miss Python's identity semantics for NaN",
+      "detail": "unlinked #1481"
+    },
+    {
+      "ts": "2026-12-08T19:25:49Z",
+      "kind": "status",
+      "issue": 1469,
+      "issue_url": "https://github.com/hydra-ecosystem/omegaconf/issues/1469",
+      "title": "ListConfig extend and slice assignment reject valid general iterables",
+      "detail": "community PR → not started"
+    },
+    {
+      "ts": "2026-12-08T19:25:49Z",
+      "kind": "status",
+      "issue": 1468,
+      "issue_url": "https://github.com/hydra-ecosystem/omegaconf/issues/1468",
+      "title": "DictConfig.popitem removes the first entry instead of dict's last-in-first-out order",
+      "detail": "community PR → not started"
+    },
+    {
+      "ts": "2026-12-08T19:25:49Z",
+      "kind": "status",
+      "issue": 1467,
+      "issue_url": "https://github.com/hydra-ecosystem/omegaconf/issues/1467",
+      "title": "Container equality and sequence search miss Python's identity semantics for NaN",
+      "detail": "community PR → not started"
+    },
     {
       "ts": "2026-12-03T13:53:08Z",
       "kind": "closed",
@@ -2819,57 +2852,6 @@
       "issue": 1366,
       "issue_url": "https://github.com/omry/omegaconf/issues/1366",
       "title": "Ship the ANTLR license with the vendored runtime and build JAR"
-    },
-    {
-      "ts": "2026-09-10T11:27:03Z",
-      "kind": "pr",
-      "issue": 1274,
-      "issue_url": "https://github.com/omry/omegaconf/issues/1274",
-      "title": "Python 3.10 minimum: remove version guards and modernize type annotations",
-      "detail": "unlinked #1364"
-    },
-    {
-      "ts": "2026-09-10T11:27:03Z",
-      "kind": "status",
-      "issue": 1274,
-      "issue_url": "https://github.com/omry/omegaconf/issues/1274",
-      "title": "Python 3.10 minimum: remove version guards and modernize type annotations",
-      "detail": "community PR → not started"
-    },
-    {
-      "ts": "2026-08-27T18:11:35Z",
-      "kind": "pr",
-      "issue": 1274,
-      "issue_url": "https://github.com/omry/omegaconf/issues/1274",
-      "title": "Python 3.10 minimum: remove version guards and modernize type annotations",
-      "detail": "linked #1364"
-    },
-    {
-      "ts": "2026-08-27T18:11:35Z",
-      "kind": "status",
-      "issue": 1274,
-      "issue_url": "https://github.com/omry/omegaconf/issues/1274",
-      "title": "Python 3.10 minimum: remove version guards and modernize type annotations",
-      "detail": "not started → community PR",
-      "pr": {
-        "number": 1364,
-        "url": "https://github.com/omry/omegaconf/pull/1364"
-      }
-    },
-    {
-      "ts": "2026-08-07T21:21:04Z",
-      "kind": "closed",
-      "issue": 1360,
-      "issue_url": "https://github.com/omry/omegaconf/issues/1360",
-      "title": "OmegaConf.merge fails when a typed null DictConfig is the merge root"
-    },
-    {
-      "ts": "2026-08-07T20:26:40Z",
-      "kind": "pr",
-      "issue": 1360,
-      "issue_url": "https://github.com/omry/omegaconf/issues/1360",
-      "title": "OmegaConf.merge fails when a typed null DictConfig is the merge root",
-      "detail": "linked #1361"
     }
   ]
 }
