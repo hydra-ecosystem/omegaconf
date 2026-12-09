@@ -1,6 +1,6 @@
 {
-  "generated_on": "2026-12-08",
-  "generated_at": "2026-12-08T19:25:49Z",
+  "generated_on": "2026-12-09",
+  "generated_at": "2026-12-09T22:14:47Z",
   "repo": "hydra-ecosystem/omegaconf",
   "summary": {
     "open_total": 35,
@@ -544,21 +544,6 @@
       "url": "https://github.com/hydra-ecosystem/omegaconf/issues/1466"
     },
     {
-      "number": 1470,
-      "title": "Track remaining native container features: list repetition, sequence ordering, reverse mapping iteration",
-      "category": "Enhancement",
-      "category_emoji": "✨",
-      "status": "not started",
-      "status_emoji": "⬜",
-      "prs": [],
-      "created": "2026-11-28",
-      "updated": "2026-12-08",
-      "labels": [
-        "enhancement"
-      ],
-      "url": "https://github.com/hydra-ecosystem/omegaconf/issues/1470"
-    },
-    {
       "number": 1467,
       "title": "Container equality and sequence search miss Python's identity semantics for NaN",
       "category": "Bug",
@@ -605,6 +590,21 @@
         "listconfig"
       ],
       "url": "https://github.com/hydra-ecosystem/omegaconf/issues/1469"
+    },
+    {
+      "number": 1470,
+      "title": "Track remaining native container features: list repetition, sequence ordering, reverse mapping iteration",
+      "category": "Enhancement",
+      "category_emoji": "✨",
+      "status": "not started",
+      "status_emoji": "⬜",
+      "prs": [],
+      "created": "2026-11-28",
+      "updated": "2026-12-08",
+      "labels": [
+        "enhancement"
+      ],
+      "url": "https://github.com/hydra-ecosystem/omegaconf/issues/1470"
     },
     {
       "number": 459,
