@@ -1,6 +1,6 @@
 {
-  "generated_on": "2026-12-10",
-  "generated_at": "2026-12-10T23:55:32Z",
+  "generated_on": "2026-12-12",
+  "generated_at": "2026-12-12T00:21:01Z",
   "repo": "hydra-ecosystem/omegaconf",
   "summary": {
     "open_total": 35,
@@ -535,7 +535,7 @@
       "status_emoji": "⬜",
       "prs": [],
       "created": "2026-11-28",
-      "updated": "2026-12-08",
+      "updated": "2026-12-11",
       "labels": [
         "enhancement",
         "antlr",

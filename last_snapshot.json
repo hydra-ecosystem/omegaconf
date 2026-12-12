@@ -30,7 +30,7 @@
     "1482": "2026-12-03",
     "459": "2026-09-25"
   },
-  "generated_at": "2026-12-10T23:55:32Z",
+  "generated_at": "2026-12-12T00:21:01Z",
   "issues": {
     "1024": {
       "category": "Enhancement",
@@ -357,7 +357,7 @@
       "state": "OPEN",
       "status": "not started",
       "title": "Migrate ANTLR parsing to Lark (future major release)",
-      "updated_at": "2026-12-08T10:32:56Z"
+      "updated_at": "2026-12-11T08:37:24Z"
     },
     "1467": {
       "category": "Bug",
