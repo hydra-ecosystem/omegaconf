@@ -1,27 +1,27 @@
 {
   "generated_on": "2026-12-14",
-  "generated_at": "2026-12-14T18:10:46Z",
+  "generated_at": "2026-12-14T18:48:25Z",
   "repo": "hydra-ecosystem/omegaconf",
   "summary": {
-    "open_total": 35,
+    "open_total": 36,
     "by_category": [
       {
         "category": "Bug",
         "emoji": "🐛",
         "count": 3,
-        "percentage": 8.6
+        "percentage": 8.3
       },
       {
         "category": "Enhancement",
         "emoji": "✨",
-        "count": 28,
-        "percentage": 80.0
+        "count": 29,
+        "percentage": 80.6
       },
       {
         "category": "Documentation",
         "emoji": "📄",
         "count": 1,
-        "percentage": 2.9
+        "percentage": 2.8
       },
       {
         "category": "Question",
@@ -33,13 +33,13 @@
         "category": "Refactor",
         "emoji": "🔧",
         "count": 2,
-        "percentage": 5.7
+        "percentage": 5.6
       },
       {
         "category": "Build",
         "emoji": "🏗️",
         "count": 1,
-        "percentage": 2.9
+        "percentage": 2.8
       }
     ],
     "by_status": [
@@ -61,7 +61,7 @@
       {
         "status": "not started",
         "emoji": "⬜",
-        "count": 35
+        "count": 36
       },
       {
         "status": "done",
@@ -607,6 +607,19 @@
       "url": "https://github.com/hydra-ecosystem/omegaconf/issues/1470"
     },
     {
+      "number": 1454,
+      "title": "Node audit configuration",
+      "category": "Enhancement",
+      "category_emoji": "✨",
+      "status": "not started",
+      "status_emoji": "⬜",
+      "prs": [],
+      "created": "2026-11-16",
+      "updated": "2026-12-14",
+      "labels": [],
+      "url": "https://github.com/hydra-ecosystem/omegaconf/issues/1454"
+    },
+    {
       "number": 459,
       "title": "Consider deprecating assignment of strings to non-string nodes like IntegerNode / FloatNode",
       "category": "Enhancement",
@@ -1147,6 +1160,13 @@
     }
   ],
   "updates": [
+    {
+      "ts": "2026-12-14T18:48:25Z",
+      "kind": "new",
+      "issue": 1454,
+      "issue_url": "https://github.com/hydra-ecosystem/omegaconf/issues/1454",
+      "title": "Node audit configuration"
+    },
     {
       "ts": "2026-12-08T19:25:49Z",
       "kind": "pr",
@@ -2845,13 +2865,6 @@
         "number": 1365,
         "url": "https://github.com/omry/omegaconf/pull/1365"
       }
-    },
-    {
-      "ts": "2026-09-10T15:50:09Z",
-      "kind": "new",
-      "issue": 1366,
-      "issue_url": "https://github.com/omry/omegaconf/issues/1366",
-      "title": "Ship the ANTLR license with the vendored runtime and build JAR"
     }
   ]
 }

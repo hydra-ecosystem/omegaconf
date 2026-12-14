@@ -30,7 +30,7 @@
     "1482": "2026-12-03",
     "459": "2026-09-25"
   },
-  "generated_at": "2026-12-14T18:10:46Z",
+  "generated_at": "2026-12-14T18:48:25Z",
   "issues": {
     "1024": {
       "category": "Enhancement",
@@ -324,6 +324,16 @@
       "status": "not started",
       "title": "Preserve owning-field semantics when merging updates",
       "updated_at": "2026-12-08T10:32:54Z"
+    },
+    "1454": {
+      "category": "Enhancement",
+      "created_at": "2026-11-16T08:57:09Z",
+      "labels": [],
+      "pr_numbers": [],
+      "state": "OPEN",
+      "status": "not started",
+      "title": "Node audit configuration",
+      "updated_at": "2026-12-14T18:46:28Z"
     },
     "1462": {
       "category": "Enhancement",

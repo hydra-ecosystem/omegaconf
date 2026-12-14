@@ -368,3 +368,4 @@
 {"ts": "2026-12-08T19:25:49Z", "kind": "pr", "issue": 1467, "issue_url": "https://github.com/hydra-ecosystem/omegaconf/issues/1467", "title": "Container equality and sequence search miss Python's identity semantics for NaN", "detail": "unlinked #1481"}
 {"ts": "2026-12-08T19:25:49Z", "kind": "pr", "issue": 1468, "issue_url": "https://github.com/hydra-ecosystem/omegaconf/issues/1468", "title": "DictConfig.popitem removes the first entry instead of dict's last-in-first-out order", "detail": "unlinked #1479"}
 {"ts": "2026-12-08T19:25:49Z", "kind": "pr", "issue": 1469, "issue_url": "https://github.com/hydra-ecosystem/omegaconf/issues/1469", "title": "ListConfig extend and slice assignment reject valid general iterables", "detail": "unlinked #1480"}
+{"ts": "2026-12-14T18:48:25Z", "kind": "new", "issue": 1454, "issue_url": "https://github.com/hydra-ecosystem/omegaconf/issues/1454", "title": "Node audit configuration"}
