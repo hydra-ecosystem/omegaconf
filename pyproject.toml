@@ -66,6 +66,9 @@ filename = "omegaconf/version.py"
 [[tool.bumpversion.files]]
 filename = "subprojects/omegaconf-pydevd/version.py"
 
+[[tool.bumpversion.files]]
+filename = "website/docs/reference/python-api/omegaconf.md"
+
 [tool.towncrier]
     package = "omegaconf"
     package_dir = ""
