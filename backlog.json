@@ -1,27 +1,27 @@
 {
-  "generated_on": "2026-12-14",
-  "generated_at": "2026-12-14T18:48:25Z",
+  "generated_on": "2026-12-15",
+  "generated_at": "2026-12-15T03:25:10Z",
   "repo": "hydra-ecosystem/omegaconf",
   "summary": {
-    "open_total": 36,
+    "open_total": 35,
     "by_category": [
       {
         "category": "Bug",
         "emoji": "🐛",
         "count": 3,
-        "percentage": 8.3
+        "percentage": 8.6
       },
       {
         "category": "Enhancement",
         "emoji": "✨",
-        "count": 29,
-        "percentage": 80.6
+        "count": 28,
+        "percentage": 80.0
       },
       {
         "category": "Documentation",
         "emoji": "📄",
         "count": 1,
-        "percentage": 2.8
+        "percentage": 2.9
       },
       {
         "category": "Question",
@@ -33,13 +33,13 @@
         "category": "Refactor",
         "emoji": "🔧",
         "count": 2,
-        "percentage": 5.6
+        "percentage": 5.7
       },
       {
         "category": "Build",
         "emoji": "🏗️",
         "count": 1,
-        "percentage": 2.8
+        "percentage": 2.9
       }
     ],
     "by_status": [
@@ -61,12 +61,12 @@
       {
         "status": "not started",
         "emoji": "⬜",
-        "count": 36
+        "count": 35
       },
       {
         "status": "done",
         "emoji": "✅",
-        "count": 29
+        "count": 30
       }
     ]
   },
@@ -607,19 +607,6 @@
       "url": "https://github.com/hydra-ecosystem/omegaconf/issues/1470"
     },
     {
-      "number": 1454,
-      "title": "Node audit configuration",
-      "category": "Enhancement",
-      "category_emoji": "✨",
-      "status": "not started",
-      "status_emoji": "⬜",
-      "prs": [],
-      "created": "2026-11-16",
-      "updated": "2026-12-14",
-      "labels": [],
-      "url": "https://github.com/hydra-ecosystem/omegaconf/issues/1454"
-    },
-    {
       "number": 459,
       "title": "Consider deprecating assignment of strings to non-string nodes like IntegerNode / FloatNode",
       "category": "Enhancement",
@@ -1157,9 +1144,29 @@
       "updated": "2026-12-03",
       "labels": [],
       "url": "https://github.com/hydra-ecosystem/omegaconf/issues/1482"
+    },
+    {
+      "number": 1454,
+      "title": "Node audit configuration",
+      "category": "Enhancement",
+      "category_emoji": "✨",
+      "status": "done",
+      "status_emoji": "✅",
+      "prs": [],
+      "created": "2026-11-16",
+      "updated": "2026-12-14",
+      "labels": [],
+      "url": "https://github.com/hydra-ecosystem/omegaconf/issues/1454"
     }
   ],
   "updates": [
+    {
+      "ts": "2026-12-15T03:25:10Z",
+      "kind": "closed",
+      "issue": 1454,
+      "issue_url": "https://github.com/hydra-ecosystem/omegaconf/issues/1454",
+      "title": "Node audit configuration"
+    },
     {
       "ts": "2026-12-14T18:48:25Z",
       "kind": "new",
@@ -2853,18 +2860,6 @@
       "issue_url": "https://github.com/omry/omegaconf/issues/1274",
       "title": "Python 3.10 minimum: remove version guards and modernize type annotations",
       "detail": "linked #1365"
-    },
-    {
-      "ts": "2026-09-10T15:50:09Z",
-      "kind": "status",
-      "issue": 1274,
-      "issue_url": "https://github.com/omry/omegaconf/issues/1274",
-      "title": "Python 3.10 minimum: remove version guards and modernize type annotations",
-      "detail": "not started → community PR",
-      "pr": {
-        "number": 1365,
-        "url": "https://github.com/omry/omegaconf/pull/1365"
-      }
     }
   ]
 }

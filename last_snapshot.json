@@ -19,6 +19,7 @@
     "1440": "2026-10-29",
     "1442": "2026-10-28",
     "1443": "2026-10-28",
+    "1454": "2026-12-15",
     "1456": "2026-11-28",
     "1459": "2026-11-28",
     "1460": "2026-11-27",
@@ -30,7 +31,7 @@
     "1482": "2026-12-03",
     "459": "2026-09-25"
   },
-  "generated_at": "2026-12-14T18:48:25Z",
+  "generated_at": "2026-12-15T03:25:10Z",
   "issues": {
     "1024": {
       "category": "Enhancement",
@@ -324,16 +325,6 @@
       "status": "not started",
       "title": "Preserve owning-field semantics when merging updates",
       "updated_at": "2026-12-08T10:32:54Z"
-    },
-    "1454": {
-      "category": "Enhancement",
-      "created_at": "2026-11-16T08:57:09Z",
-      "labels": [],
-      "pr_numbers": [],
-      "state": "OPEN",
-      "status": "not started",
-      "title": "Node audit configuration",
-      "updated_at": "2026-12-14T18:46:28Z"
     },
     "1462": {
       "category": "Enhancement",
@@ -722,6 +713,16 @@
       "status": "done",
       "title": "Allow direct UnionNode merges to reuse branch-selection rules",
       "updated_at": "2026-10-27T21:22:17Z"
+    },
+    "1454": {
+      "category": "Enhancement",
+      "created_at": "2026-11-16T08:57:09Z",
+      "labels": [],
+      "pr_numbers": [],
+      "state": "CLOSED",
+      "status": "done",
+      "title": "Node audit configuration",
+      "updated_at": "2026-12-14T18:46:28Z"
     },
     "1456": {
       "category": "Bug",
