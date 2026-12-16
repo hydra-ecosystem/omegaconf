@@ -1,6 +1,6 @@
 {
-  "generated_on": "2026-12-15",
-  "generated_at": "2026-12-15T03:25:10Z",
+  "generated_on": "2026-12-16",
+  "generated_at": "2026-12-16T02:52:41Z",
   "repo": "hydra-ecosystem/omegaconf",
   "summary": {
     "open_total": 35,
@@ -535,7 +535,7 @@
       "status_emoji": "⬜",
       "prs": [],
       "created": "2026-11-28",
-      "updated": "2026-12-11",
+      "updated": "2026-12-15",
       "labels": [
         "enhancement",
         "antlr",
@@ -974,6 +974,19 @@
       "url": "https://github.com/hydra-ecosystem/omegaconf/issues/1443"
     },
     {
+      "number": 1454,
+      "title": "Node audit configuration",
+      "category": "Enhancement",
+      "category_emoji": "✨",
+      "status": "done",
+      "status_emoji": "✅",
+      "prs": [],
+      "created": "2026-11-16",
+      "updated": "2026-12-14",
+      "labels": [],
+      "url": "https://github.com/hydra-ecosystem/omegaconf/issues/1454"
+    },
+    {
       "number": 1456,
       "title": "ListConfig.index() raises AssertionError for negative or out-of-range start/end",
       "category": "Bug",
@@ -1144,19 +1157,6 @@
       "updated": "2026-12-03",
       "labels": [],
       "url": "https://github.com/hydra-ecosystem/omegaconf/issues/1482"
-    },
-    {
-      "number": 1454,
-      "title": "Node audit configuration",
-      "category": "Enhancement",
-      "category_emoji": "✨",
-      "status": "done",
-      "status_emoji": "✅",
-      "prs": [],
-      "created": "2026-11-16",
-      "updated": "2026-12-14",
-      "labels": [],
-      "url": "https://github.com/hydra-ecosystem/omegaconf/issues/1454"
     }
   ],
   "updates": [
