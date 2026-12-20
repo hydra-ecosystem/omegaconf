@@ -31,7 +31,7 @@
     "1482": "2026-12-03",
     "459": "2026-09-25"
   },
-  "generated_at": "2026-12-19T13:02:33Z",
+  "generated_at": "2026-12-20T13:09:03Z",
   "issues": {
     "1024": {
       "category": "Enhancement",
@@ -334,7 +334,7 @@
       "state": "OPEN",
       "status": "not started",
       "title": "Structured merges discard explicit descendant node flags",
-      "updated_at": "2026-11-27T06:58:03Z"
+      "updated_at": "2026-12-19T21:09:39Z"
     },
     "1464": {
       "category": "Enhancement",
