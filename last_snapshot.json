@@ -31,7 +31,7 @@
     "1482": "2026-12-03",
     "459": "2026-09-25"
   },
-  "generated_at": "2026-12-21T16:45:34Z",
+  "generated_at": "2026-12-22T12:56:03Z",
   "issues": {
     "1024": {
       "category": "Enhancement",
@@ -410,6 +410,16 @@
       "status": "not started",
       "title": "Track remaining native container features: list repetition, sequence ordering, reverse mapping iteration",
       "updated_at": "2026-12-08T10:33:05Z"
+    },
+    "1485": {
+      "category": "Enhancement",
+      "created_at": "2026-12-22T12:54:37Z",
+      "labels": [],
+      "pr_numbers": [],
+      "state": "OPEN",
+      "status": "not started",
+      "title": "Proposal: read-only scout omegaconf OmegaConf.create/to_container example over a hosted MCP server (battle.training)",
+      "updated_at": "2026-12-22T12:54:37Z"
     },
     "537": {
       "category": "Refactor",
