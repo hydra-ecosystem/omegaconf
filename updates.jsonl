@@ -371,3 +371,4 @@
 {"ts": "2026-12-14T18:48:25Z", "kind": "new", "issue": 1454, "issue_url": "https://github.com/hydra-ecosystem/omegaconf/issues/1454", "title": "Node audit configuration"}
 {"ts": "2026-12-15T03:25:10Z", "kind": "closed", "issue": 1454, "issue_url": "https://github.com/hydra-ecosystem/omegaconf/issues/1454", "title": "Node audit configuration"}
 {"ts": "2026-12-22T12:56:03Z", "kind": "new", "issue": 1485, "issue_url": "https://github.com/hydra-ecosystem/omegaconf/issues/1485", "title": "Proposal: read-only scout omegaconf OmegaConf.create/to_container example over a hosted MCP server (battle.training)"}
+{"ts": "2026-12-22T14:53:00Z", "kind": "closed", "issue": 1485, "issue_url": "https://github.com/hydra-ecosystem/omegaconf/issues/1485", "title": "Proposal: read-only scout omegaconf OmegaConf.create/to_container example over a hosted MCP server (battle.training)"}

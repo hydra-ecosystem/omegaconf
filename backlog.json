@@ -1,27 +1,27 @@
 {
   "generated_on": "2026-12-22",
-  "generated_at": "2026-12-22T12:56:03Z",
+  "generated_at": "2026-12-22T14:53:00Z",
   "repo": "hydra-ecosystem/omegaconf",
   "summary": {
-    "open_total": 36,
+    "open_total": 35,
     "by_category": [
       {
         "category": "Bug",
         "emoji": "🐛",
         "count": 3,
-        "percentage": 8.3
+        "percentage": 8.6
       },
       {
         "category": "Enhancement",
         "emoji": "✨",
-        "count": 29,
-        "percentage": 80.6
+        "count": 28,
+        "percentage": 80.0
       },
       {
         "category": "Documentation",
         "emoji": "📄",
         "count": 1,
-        "percentage": 2.8
+        "percentage": 2.9
       },
       {
         "category": "Question",
@@ -33,13 +33,13 @@
         "category": "Refactor",
         "emoji": "🔧",
         "count": 2,
-        "percentage": 5.6
+        "percentage": 5.7
       },
       {
         "category": "Build",
         "emoji": "🏗️",
         "count": 1,
-        "percentage": 2.8
+        "percentage": 2.9
       }
     ],
     "by_status": [
@@ -61,12 +61,12 @@
       {
         "status": "not started",
         "emoji": "⬜",
-        "count": 36
+        "count": 35
       },
       {
         "status": "done",
         "emoji": "✅",
-        "count": 30
+        "count": 31
       }
     ]
   },
@@ -605,19 +605,6 @@
         "enhancement"
       ],
       "url": "https://github.com/hydra-ecosystem/omegaconf/issues/1470"
-    },
-    {
-      "number": 1485,
-      "title": "Proposal: read-only scout omegaconf OmegaConf.create/to_container example over a hosted MCP server (battle.training)",
-      "category": "Enhancement",
-      "category_emoji": "✨",
-      "status": "not started",
-      "status_emoji": "⬜",
-      "prs": [],
-      "created": "2026-12-22",
-      "updated": "2026-12-22",
-      "labels": [],
-      "url": "https://github.com/hydra-ecosystem/omegaconf/issues/1485"
     },
     {
       "number": 459,
@@ -1170,9 +1157,29 @@
       "updated": "2026-12-03",
       "labels": [],
       "url": "https://github.com/hydra-ecosystem/omegaconf/issues/1482"
+    },
+    {
+      "number": 1485,
+      "title": "Proposal: read-only scout omegaconf OmegaConf.create/to_container example over a hosted MCP server (battle.training)",
+      "category": "Enhancement",
+      "category_emoji": "✨",
+      "status": "done",
+      "status_emoji": "✅",
+      "prs": [],
+      "created": "2026-12-22",
+      "updated": "2026-12-22",
+      "labels": [],
+      "url": "https://github.com/hydra-ecosystem/omegaconf/issues/1485"
     }
   ],
   "updates": [
+    {
+      "ts": "2026-12-22T14:53:00Z",
+      "kind": "closed",
+      "issue": 1485,
+      "issue_url": "https://github.com/hydra-ecosystem/omegaconf/issues/1485",
+      "title": "Proposal: read-only scout omegaconf OmegaConf.create/to_container example over a hosted MCP server (battle.training)"
+    },
     {
       "ts": "2026-12-22T12:56:03Z",
       "kind": "new",
@@ -2865,13 +2872,6 @@
       "issue_url": "https://github.com/omry/omegaconf/issues/1274",
       "title": "Python 3.10 minimum: remove version guards and modernize type annotations",
       "detail": "community PR → not started"
-    },
-    {
-      "ts": "2026-09-10T20:09:20Z",
-      "kind": "closed",
-      "issue": 1366,
-      "issue_url": "https://github.com/omry/omegaconf/issues/1366",
-      "title": "Ship the ANTLR license with the vendored runtime and build JAR"
     }
   ]
 }
