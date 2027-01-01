@@ -1,6 +1,6 @@
 {
   "generated_on": "2027-01-01",
-  "generated_at": "2027-01-01T10:37:49Z",
+  "generated_at": "2027-01-01T12:28:59Z",
   "repo": "hydra-ecosystem/omegaconf",
   "summary": {
     "open_total": 35,
@@ -509,7 +509,7 @@
       "status_emoji": "⬜",
       "prs": [],
       "created": "2026-11-27",
-      "updated": "2026-12-19",
+      "updated": "2027-01-01",
       "labels": [],
       "url": "https://github.com/hydra-ecosystem/omegaconf/issues/1462"
     },
